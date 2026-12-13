@@ -1,0 +1,84 @@
+MLPClassifier(
+    hidden_layer_sizes=(100,), 
+    activation='relu', 
+    *, solver='adam', 
+    alpha=0.0001, 
+    batch_size='auto', 
+    learning_rate='constant', 
+    learning_rate_init=0.001, 
+    power_t=0.5, max_iter=200, 
+    shuffle=True, 
+    random_state=None, 
+    tol=0.0001, 
+    verbose=False, 
+    warm_start=False, 
+    momentum=0.9, 
+    nesterovs_momentum=True, 
+    early_stopping=False, 
+    validation_fraction=0.1, 
+    beta_1=0.9, 
+    beta_2=0.999, 
+    epsilon=1e-08, 
+    n_iter_no_change=10, 
+    max_fun=15000
+    )
+
+Parameter	                                Function
+hidden_layer_sizes=(100,)	Number of neurons in each hidden layer. This creates one hidden layer with 100 neurons.
+
+activation='relu'	        Activation function for hidden layers; ReLU outputs zero for negative inputs and the input itself for positive ones.
+
+solver='adam'	            Optimisation algorithm used to train the network.
+
+alpha=0.0001	            L2 regularisation strength; helps limit overfitting.
+
+batch_size='auto'	        Number of samples used per training update. 'auto' uses min(200, n_samples).
+
+learning_rate='constant'	Learning-rate schedule; relevant to solver='sgd'.
+
+learning_rate_init=0.001	Initial learning rate.
+
+power_t=0.5	                Exponent for the inverse-scaling learning-rate schedule; relevant to solver='sgd' with learning_rate='invscaling'.
+
+max_iter=200	            Maximum training iterations (epochs for stochastic solvers).
+
+shuffle=True	            Shuffles training samples between epochs; relevant to stochastic solvers.
+
+random_state=None	        Seed or random-state object controlling reproducible initialization, shuffling, and validation splitting.
+
+tol=0.0001	                Minimum improvement threshold used to decide whether training has converged.
+
+verbose=False	            Whether to print progress messages during training.
+
+warm_start=False	        If true, reuse the previous fit’s learned weights when fitting again.
+
+momentum=0.9	            Momentum factor for SGD; helps smooth and accelerate updates.
+
+nesterovs_momentum=True	    Whether SGD uses Nesterov momentum; relevant when solver='sgd' and momentum is enabled.
+
+early_stopping=False	    If true, stop when validation score stops improving and keep the best weights.
+
+validation_fraction=0.1	    Share of training data reserved for validation when early stopping is enabled.
+
+beta_1=0.9	                Exponential decay rate for the first-moment estimates in Adam.
+
+beta_2=0.999	            Exponential decay rate for the second-moment estimates in Adam.
+
+epsilon=1e-08	            Small value added for numerical stability in Adam.
+
+n_iter_no_change=10	        Number of iterations without sufficient improvement before stopping; used for convergence checks and early stopping.
+
+max_fun=15000	            Maximum function evaluations for the lbfgs solver
+
+
+
+The three I’d investigate first are:
+1. hidden_layer_sizes — Try different network sizes or numbers of layers; model capacity can strongly affect how well it captures patterns.
+2. alpha — Tune regularisation strength. Too much can underfit; too little can overfit.
+3. learning_rate_init — Try different starting learning rates; training may perform poorly if updates are too large or too small.
+Compare settings using cross-validation on training data, then evaluate the chosen model once on a separate test set. The best parameters depend on the dataset
+
+Yes—solver is worth investigating, especially if you have enough data and can compare options such as 'adam', 'sgd', and 'lbfgs'.
+
+It controls how the network’s weights are optimised. As a practical starting point, compare 'adam' and 'lbfgs'; 'lbfgs' can work well on smaller datasets, 
+while 'adam' is a common choice for larger ones. Tune it alongside hidden_layer_sizes and alpha using cross-validation.

@@ -1,0 +1,1319 @@
+[Auto-generated transcript. Edits may have been applied for clarity.]
+Okay. Good evening everyone. Can you just confirm that you can hear me?
+
+Okay. Yep.
+
+Yep. Lovely. Thank you very much. Okay, we'll get going.
+
+So, because I have a good bit to get through.
+
+Uh, Jake, would you mind, um, stopping your camera, please?
+
+Just for the recording, if you don't mind. So we don't have, um.
+
+Lovely. Thank you very much. Just to keep cameras out of the recording.
+
+Great. Okay, so let's get started.
+
+So tonight, I would like to have a look at probability theory and of course, discuss some important concepts within probability theory.
+
+And then go through task one and two.
+
+And of course also answer the questions that you left for me in the discussion forum and thank you very much for that.
+
+Before we go there, why is probability so important?
+
+Well, really you'll find. Probability and probability theory through everything machine learning.
+
+So when you are sampling data for your next machine learning algorithm that's a probabilistic process.
+
+The machine learning algorithms themselves will use probability in them.
+
+So that's that's my first third point over there.
+
+And if you're using a machine learning algorithm generally these algorithms they favour or they require data to have certain characteristics.
+
+And again that is an element of probability theory.
+
+Theoretically. And next semester in C 6002 you'll see the theory of learning.
+
+You'll see um, how we're using probability theory there to really show that machine learning is possible.
+
+So that that provides a really important bit of, of, uh, theory that also has some really practical lessons associated with it.
+
+And you'll be able to understand that once you understand probability theory.
+
+And then the last point over here, there's actually a whole, a whole, um, uh, area of probabilistic machine learning or Bayesian machine learning.
+
+And for some of you, you will see that back in this module over 8503 so all really good reasons to understand a little bit about probability theory.
+
+So to start with what is probability. So probabilities live on this space between 0 and 1 will never be smaller and will never be greater than one.
+
+Now what does this mean. Well first of all we have an event. And the option we use x or another variable for that event.
+
+And so here was saying there is a probability of that event happening now.
+
+Like I already said, we have zero. It will never happen. Or one.
+
+It will definitely happen. And of course, generally nothing has zero probability.
+
+Nothing has one probability. Of course, we hope that this has zero probability. A Nobel Prize for certain people.
+
+Um, but in general, you can't say that that something has 0 or 1 probability, generally, at least somewhere in between.
+
+Now, you can do that in two different ways. We you can have a discrete event.
+
+So discrete events are things like you see over here.
+
+So over here we have events that we call two, three four, five, six and all the way up to eight.
+
+And here we say what the probability of these events is.
+
+Now maybe um after this presentation you want to take some time to think of what of a process that could have generated these types of events.
+
+And if you plot that, you get something like this. So you get to see these types of what we call probability mass functions.
+
+In this case you can actually say that. So over here we have the probability mass function.
+
+So over here you have an f of x which is for f of five is four of 16.
+
+And we can actually say that the probability of x is equal to f of x.
+
+So that is true for a discrete event that you see over here now.
+
+And sorry, before I go on with the other types of events, what you can also say is that the sum of all these probabilities has to be equal to one.
+
+In other words, one of these events will always happen.
+
+That's really what that says. Now in addition to discrete events, you can also think of continuous events.
+
+And when we think of continuous events, those probability mass functions, they change into probability density functions.
+
+So we can think of individual events like we had over here, but we now have these events on a continuous scale,
+
+basically, and there are some really important implications of that.
+
+And one of them is that we can't say, well, we have an F of x, for example, at this point B, we could say, well we have an F of B over here.
+
+We can't say that the probability of B equals f of B that no longer holds.
+
+All we can say is something about a probability between two values from somewhere between the values A and b, and what that would look like is this.
+
+We can then say, well, the probability that x lives between a and b is the integral.
+
+So that's where integrals come back from. Our first activity of this function f of x the probability density function between those points A and b.
+
+Now. And of course if you want to try and determine a probability of something that looks like an X.
+
+Yeah. So. So, um, for example, the probability that a value is, is, um, let's call it C.
+
+Between a and B you just bring a and b really close to c around C either side.
+
+And you'll get something that then approximates the probability of that particular event being C.
+
+Um, this could, for example, be the weight of a car or the weight of a bag of sugar, whatever it is.
+
+So, um, like I said, you can just then just say what the probability that that bag that, that one kilo bag of sugar weighs,
+
+um, 900g might be somewhere around the A, for example, if we expect that that that the peak is somewhere near the kilo.
+
+But like I said, what you would then do for the 900g is you would choose your a slightly below 900g,
+
+say 899g and uh, be as 901g so that you can actually evaluate the integral.
+
+Okay. And of course we know from our first activity that what we do then is we integrate and we just take um, the, the um,
+
+we take our values B and A, and we put them into the integral and we subtract them and that will give us a probability.
+
+So in general you can say that if you want to determine the probability that something is less than a particular value,
+
+a you just take an integral again. But you start at minus infinity.
+
+So you start somewhere all the way to the left over here. Okay.
+
+So that is really quickly what probabilities are. Now um, the types of probabilities and and distributions that we're going to discuss here.
+
+And I'll say a little bit more about distributions later. But is uh this one over here the uniform distribution.
+
+So uniform distribution is where each of the events and these are discrete events are equally likely.
+
+So that's why we can think of, for example, a die, you know, a normal die.
+
+Six faces. Each face is equally likely. So the uniform distribution will do really well there.
+
+We're also going to look at the binomial distribution, which is a really important one.
+
+And the binomial distribution is a sequence of events where each of these events would have two outcomes.
+
+So for example if you flip a coin ten times you could use a binomial distribution.
+
+And then one of the most important distributions that you come across is the normal or the Gaussian distribution.
+
+And this one is important because we find that many um processes in nature.
+
+So populations or grades as you can expect them from, from this module,
+
+but also generally manufacturing processes for example dimensions they tend and weights like I just gave an example of.
+
+They tend to be normally distributed, but in later modules.
+
+You may also find that this normal distribution is a really useful one because it makes the calculations very easy.
+
+And that's why we often assume a normal distribution, simply because it makes the math a lot easier.
+
+Now, if you want to start using these distributions, you often will need to start determining probabilities.
+
+For example, for your die. I already did it there, but what is the probability of throwing a one or a two?
+
+Or for a coin, what's the probability of a heads or a tail?
+
+Now for a um for for a fair die or a fair coin, you can you know, we know what it is.
+
+It's one sixth for the die for each of the services and for the coin, it would be 50% that you could have a 50% that you get tails.
+
+But of course, not every day is fair and not every coin is fair.
+
+So how do you then go about starting To determine these probabilities, and this holds more in general.
+
+If you have a number of outcomes, how do you determine the probability of any one outcome?
+
+And in general, what you can do or very often what you can do is you can count for the probability of a particular event.
+
+You can count the number of ways that event can happen.
+
+And then by dividing it by the number of total outcomes possible, you generally get a probability.
+
+If we think of the uniform day, how many times can we get a one?
+
+Well, there's only one phase with a one, so there's only one.
+
+How many phases do we have? So how many outcomes do we have. Six. So the probability of a one is one divided by six just as an example.
+
+But what this means that we need to be able to count these types of events.
+
+And for this we need to have a look at this idea of combinatorics.
+
+So what is this.
+
+Well really this is counting and we can count different ways so we can count possible outcomes with or without taking into account the order.
+
+And that's what we see over here. So if we do take into account order we're talking about permutations.
+
+If we do not take into account or then we're talking about combinations and what that means for us, we'll see on the next few slides.
+
+And we could also say, well, in some cases we can replace and in some cases we cannot replace the the elements that we are picking.
+
+And again we'll look at some examples now in the next few slides before we go there we just need to define one thing and that's factorials.
+
+And as it says over here factorials are used to count the number of ways a certain number of objects or events or whatever it can be ordered.
+
+Now, if we choose for those objects just numbers, and if we only have the numbers one and two,
+
+how can we order them where we can order them in the normal order. Or the reverse order.
+
+So there are two ways of doing it. So I'm getting a two over here.
+
+If I have three elements you can work out for yourself that these are all the options.
+
+So that's then six. And for four elements I can.
+
+Well I could have written value over here but I would have gotten 24. So too many for the slide now.
+
+And if you do this and you start figuring out okay, what is kind of the, um.
+
+Um, what is the secret recipe over here? You'll find that for two elements, it was two by one.
+
+For three elements is three by two by one. So it's really it's this one or.
+
+Sorry, it was this one, the first one multiplied by three. And that holds over here again I take the previous one and I multiply it by four.
+
+And because this is such an important thing, uh, this, um, this definition or this,
+
+this way of writing it down was defined and we call this two or we call this factorial.
+
+So this is two factorial two by one. Three factorial three by two, by one, etc..
+
+Now, a general recipe for this is, as you probably have already seen out there.
+
+You start with your n, you multiply that by n by one minus one.
+
+You multiply it by n minus two all the way down to n.
+
+And if you're wondering what happens if you are at one and you're subtracting one and you multiply by zero, does this whole thing become zero?
+
+No, because zero factorial has been defined as one.
+
+Okay. So that's factorials. And with that we can start looking at those permutations.
+
+So permutations is where we do take into account the ordering.
+
+And in this case we're looking at permutations with replacement. So what do I mean by I'm sorry without replacement.
+
+Apologies without replacement. So what do I mean by that. If I have a bag with just a one and a two in it, how many different permutations?
+
+So how many different lists of those two numbers can I make?
+
+And because we are considering ordering one, two is different from two one in this case.
+
+So I can make two of them. If I have three elements and I'm picking two.
+
+Sorry, I should have said that I'm picking two. In this case I can have my one two.
+
+I can have my one three, two, one, two three, three one and three two.
+
+That's all the different ones. So that's six if you count them. And again I'm not doing all of this out.
+
+But if I have four numbers and I'm picking two of them um, I'll get 12 combinations.
+
+Now if you look at the recipe that, um, that allows you to write this down very quickly, you'll see that it's three by two and then four by three.
+
+And again we see that there's a recipe over here. And in this case the recipe has to do with the factorials.
+
+But it's the factorial divided by another factorial. And that other factorial is defined by the fact that we want to stop early.
+
+And how do we want to stop early? Well, we want to out of the end elements that we have.
+
+So in this case for elements we only wanted to pick two. So we're stopping early by dividing by the n minus two.
+
+In this case the factorial n minus k in general okay.
+
+So those are the permutations without replacement. So what does it look like if we have replacement.
+
+So in this case we can take in this case our bag of ones and twos.
+
+And we can take two ones out of it. Because once we pick the first one we put it back into the bag and we pick it again.
+
+So we end up with more options over here.
+
+And again, we're only picking two of them over here, as you see.
+
+And um, as you can see over here,
+
+it's a little bit easier now because this just means that for if I'm picking two out of this bag of two items for my first element,
+
+I have two options. And for the second element I have two options. So that's two.
+
+Times two equals four. If I'm thinking of three elements in the back I have three options for each of my positions.
+
+And I, um and I and I do that two times three times three.
+
+So that's three squared. Over here I have four options.
+
+So that gives me four squared. So you see that the general recipe is quite simple.
+
+Over here it's just n to the power of k the number of elements that you want to pick out.
+
+Okay. So now a quick look at the combinations that you're making.
+
+So again the difference between permutations and combinations is that in combinations we're not concerned about order.
+
+So where with the permutations we could do this in a bag of one two we could order it as one two and two one.
+
+We can no longer do that because we don't look at the order of these elements in our little list.
+
+Over here the two one is seen the same as one two.
+
+Now, for example, this could be useful if you start, um,
+
+the kind of one of the classical examples is pick five students out of a class of 30 students.
+
+Then there is no natural order anymore. You just pick names out of a bag.
+
+And how do you order them right now? Of course. Then there's an actually then the without replacement is the right example in this case actually.
+
+So what is the general SPL over here? Well we have this idea.
+
+We had this from previous sites already to one. We have to now divide by a factorial of two.
+
+And a factorial of two is a little bit more complicated than we have seen previously.
+
+So now we have this idea of n factorial divided by n minus n minus k factorial times k factorial.
+
+This is a really important one.
+
+I already gave this example of choosing, for example, students out of a class or choosing three objects out of a out of a bag of, of ten objects.
+
+And because this is often used for these types of problems where you have to choose, we often call this thing n choose k.
+
+But the official term for this thing is the binomial coefficient.
+
+And because it's so important, there is a shorthand defined for it.
+
+And it's this thing that looks like a fraction and divided by k.
+
+But there is no fraction line over here. Right. And that's how you recognise them.
+
+So. And the square reckons sorry the round brackets around it.
+
+So this thing over here is called the binomial coefficient or n.
+
+Choose k. And really what we mean is this thing over here. At least that's how you would calculate it.
+
+Okay. And then the last one for combinations with replacement.
+
+So now we can have one one and we can have two two.
+
+And what we end up with is not. Sorry I was going a little bit too fast.
+
+This you may remember from the permutations on one of the previous slides, but now we say,
+
+okay, one two and two one are the same thing because we're no longer interested in order.
+
+And then of course, also holds for the guys that, that uh, that repeat over here.
+
+So the two one and the one two are the same. And A31 would be the same as A13.
+
+So I get fewer options, I get three, six and ten options in this case.
+
+And the general recipe over here is quite an ugly beast.
+
+And I wouldn't suggest that you try to derive this from these types of, um, relationships that you see over here.
+
+If you need this, you just look it up. But this is what it looks like.
+
+Okay. So that was a little bit on how you can kind of count events in different scenarios.
+
+And which scenario you choose really determines or is determined by the problem that you're trying to solve,
+
+whether you have to Replace your items into the bag that you're picking from already.
+
+You can't. Of course, that that is a big choice over here.
+
+And also whether you can think of your items as ordered lists or whether there is no order,
+
+will determine whether it's a permutation or a combination. Okay, so once you can do this, you can start thinking about probabilities.
+
+But before we can start doing that, I want to quickly define this a little bit more theoretically.
+
+So when we're talking about probability theory, we're always talking about some sort of a space with possibilities.
+
+So this is the space that are events that live in. And often this will be called omega.
+
+So this is the letter Omega. Now I had already said that a probability that something happens probability of an event x.
+
+So this x will live inside that space omega. That probability is somewhere between 0 and 1.
+
+Theoretically speaking it can be exactly one. Sorry. It can be exactly zero.
+
+It can be exactly one. Practically speaking, generally you'll find that something.
+
+What? That most people are sorry. Most things are not entirely impossible and are not entirely certain either.
+
+So generally it lives in between. We can also say that the the probability of omega.
+
+So the probability that one of the events in our space omega that it will happen that that is equal to one.
+
+So this is how these types of problems are always set up that something will always happen.
+
+Now if something will happen that other things will not happen. And we.
+
+So if if an event X happens, then we can also define an event that x will not happen.
+
+So that can be can be written as p not x or C the complement.
+
+Or you get a little um, uh, apostrophe like you see over here, or you get this type of a straight angle.
+
+Also not or you have a bar over the X as an event.
+
+They all mean the same thing. They are not acts now in the way.
+
+You can calculate this as one minus the probability that x happens.
+
+And then one of the last definitions is that if we have two events in this space omega and we call them A and B if they are disjoint events.
+
+And I'll say a little bit more about what we mean by those disjoint events in a moment,
+
+then we can say that the probability that A or B will happen is also ratio like this is equal to the sum of the two probabilities.
+
+And then if we have overlapping events.
+
+So you can think of that as this. And I'll give an example of this on the next slide.
+
+Then we can say that the probability of a um or b happening is the probability of A plus the probability of of sorry,
+
+plus the probability of B minus the probability that A and B will happen.
+
+And that is because we are otherwise counting this little area over here together,
+
+because this is the probability that A and B happen at the same time.
+
+Now examples of this are, for example, rolling a die where you define two different events.
+
+So one event is you define the event A, which means I'm going to get an even number.
+
+And the event B is I'm getting a number that is greater than three.
+
+And you can see there is overlap there. Because my event A was all the even number.
+
+So it's two four or A six. My event B is that I have a number greater than three.
+
+So that's four 5 or 6. And the overlap is the numbers four and six.
+
+Yeah. So that's just an example of two events that overlap.
+
+Now Dependence is not a really important concept within probability, and dependence is defined as one event depending on another.
+
+Now let's see an example of that. If you have two dice and you say, well one event sir, and I call it event one is the outcome of one of the die.
+
+So that can be that you throw one, two, three, four, 5 or 6.
+
+But I had to die like I said, dice like I said. So I'm rolling the other die as well.
+
+And I'm saying my second event is equal to the sum of the two dice.
+
+Now if you know event one, so you roll the dice and you get a six, then you already know for event two that it can never be smaller than six.
+
+Yeah, it has to be seven at least. So in this case you can say, well, event one if I know it provides me with information about event two.
+
+So that means that event two now depends on event one.
+
+So this is how we define dependents when we're talking about probabilities.
+
+Now if an if two events are independent,
+
+we can say that the probability of a and B happening at the same time is simply equal
+
+to the probability of of event A happening times the probability of event B happening.
+
+We can also say that and this is a new definition.
+
+The probability of A conditioned on B.
+
+Or another way of thinking about this is if I know that event B has happened, then what is the probability of event A?
+
+Now if the two events are independent, then that means that knowing B tells you nothing about A.
+
+So in that case, it must be true that the probability of A given B.
+
+Another way of saying this equals simply the probability of A, because B did not provide me any information about A.
+
+Okay, a little bit more about this type of a conditional, as we call them probability.
+
+So the probability of A given B because this is going to be really important when we start talking about Bayes rule.
+
+Now first visually how can you think of this probability of A given B.
+
+You can think of it as this. So this is kind of my event A over here.
+
+Now I want to know what is the what is the probability of a if I know that B has happened.
+
+Now over here you see two of those overlapping events.
+
+And if you know the probability of sorry, if you know that event B has happened, you know that you're somewhere over here within this circle,
+
+and then you can say, well, okay, the probability then that A has happened, knowing already that B has happened is this little area over here.
+
+So let's have a look at an example. If you have 11 events like you see over here.
+
+And we could think of this, for example, as a very simple lottery.
+
+So I have 11 tickets and I am going to define some events.
+
+Now you see that in a moment. But I have 11 tickets and they're in these particular places for a specific reason because I'm going to say,
+
+okay, I could sell tickets for just one of these numbers. So number one is going to cost €1 or whatever it is.
+
+Um, but I can also sell more expensive tickets and I'm going to sell a ticket called a.
+
+And ticket A will pay out. If the number one, two, three, 4 or 5 is drawn.
+
+So any of the events within the circle A and I'm also going to define a ticket B again,
+
+it will be more expensive of course, than a ticket A and it pays out when one of these events is drawn.
+
+So 4 or 5, 6 or 7. Okay. So I have defined my 11 events.
+
+So that's that's just the event. One is just one was picked from the lottery of 2011,
+
+and of course they all have a probability of 1 in 11 because I'm going to pick one of these numbers out of the bag.
+
+I already said my event A was when one of the first five numbers is picked, and event B is when 4 or 5, 6 or 7 is picked.
+
+Now we're going to see something really interesting about the conditional probability over here.
+
+So first off the probability that A will happen is quite easy to see because that just happens when one of these events comes up.
+
+And that's just uh basically 1/11 times five.
+
+So five out of 11, that's the chance that A happens.
+
+But let's now start looking at the probability that if event B happens but under a particular condition, namely the Sorry.
+
+Um. Uh, the other way around. Apologies.
+
+Let's look now, not at probability of a happening, but at the probability of a happening, given that I know that event B happens.
+
+Now, to give you an scenario which this might happen.
+
+Um, you have bought ticket A and your friend has bought ticket B, and your friend goes into the uh,
+
+the bookie and comes out with a big smile on his or her face because they won event B now that gives you information, right?
+
+Because now you know, okay, one of these numbers must have come up because ticket B has paid out.
+
+So now we can say, okay, my probability that my ticket is going to come up is no longer fight five out of 11.
+
+The probability is going to be much bigger. Because now I know that the number that must have come up is either 4 or 5, 6 or 7.
+
+Now my ticket ticket A would have paid out if 4 or 5 came up.
+
+That's half of the, um, the, the possible events, the, the, the events that are still left over once I know that event B has happened.
+
+In other words, I can say that my probability is now two out of 450%.
+
+So that's great. That's really nice to know. Of course. Now how could I have also calculated this?
+
+I could have said, well, that's equal to the probability that A and B happened, because that's this area over here.
+
+Yeah. The overlap of A and B divided by the probability that b happened.
+
+So really there's division by B. You can think of it as kind of a normalisation.
+
+And the normalisation by that I mean not all events are possible anymore.
+
+We now know that because if n b has happened that one of these events must have happened over here, and that's why we normalise by it over here.
+
+Okay. So that is conditional probability Another important concept is expected value.
+
+And with the expected value you can think of well, what is the average value of what?
+
+If you're thinking in terms of a lottery and we'll look at an example of that is what is the average payout that I can expect.
+
+Now if we first look at a die, what is the average value of a die that you can expect?
+
+Well a die has phases one, two, three, four, five, six. They're all equally likely.
+
+So you can say that each of them has chance one sixth.
+
+I could also say well I if I want to see what the average over here is, I just sum them all up and I divide by six.
+
+That gives me three and a half.
+
+Now I'll show you where this comes from because this is kind of, you know, this is maybe not completely intuitive why I'm doing this.
+
+Um, but before I go there, I want to show you what might happen for an unfair die.
+
+So what I'm doing now is I'm just writing out what I had over here.
+
+Yeah. So I'm saying explicitly. Well, each of these has a probability of one sixth.
+
+And the chance that I get a one is one times one six.
+
+The times that I get value two gives me a contribution towards the expected value of two times one six,
+
+etc. and that's how I'm getting my three half over here.
+
+I can stick this in a table like this, and what I can do now is I can do kind of a what if scenario.
+
+What if I have a die where I have these numbers over here.
+
+So I have two times the phase one, and then I have three, four, five and six.
+
+What would be the average value which is no longer three and a half?
+
+What would be the average value? Well, I just pumped this into the same type of equation that I have over here.
+
+So r I can reduce the table because I have I can also think of this as now having a die with five phases.
+
+But one of the phases now has double the probability of 2/6.
+
+And I then pointed into the equation that I have.
+
+So my phase one has two six probability and all the others have one six probability.
+
+And that will give me a new value. I'm not so interested in the value.
+
+I'm more interested in the equation that belongs to this.
+
+So what you've seen me doing now, every time is I've taken a probability and I multiply it by the event itself.
+
+And in this case we can assign a value to this event. And we need to be able to do that if we want to.
+
+I want to speak about expected values. So the expected value of an event is the is all of is a sum over all of the events that are possible.
+
+And then we take the value of that event and we multiply it by its probability.
+
+And that will give us the expected value. So this is quite an important um, concept to um, keep in mind.
+
+Now, earlier on, I spoke about discrete and continuous events, and we have just looked at this equation over here.
+
+So this has the expected value of of the event X is just the sum of of over all the realisations of x.
+
+So x this case ranges from zero from sorry to, from one to n.
+
+And we just multiply that that value by its probability.
+
+Now if you have a continuous um continuous random variable then the the sum is no longer a sum.
+
+But of course, just like we've seen in calculus becomes an integral.
+
+And you can take the integral from minus infinity to infinity.
+
+And then you know that you're always capturing all the probabilities that are possible.
+
+Okay. Um, just a little bit on notation over here.
+
+So over here you see that I'm using a capital X. And over here it's a small x.
+
+So this capital X over here generally denotes the random variable itself, and then x is one of the realisations.
+
+So each of the realisations that is possible for that particular x.
+
+So just to bring that back to my day. So to a discrete event the realisations would be you wrote a one or 2 or 3 or 4 or 5 or a six.
+
+Now let's just apply this idea of a of an expected value to this idea of a lottery.
+
+So we have a different lottery over here. We have one price of €1,000.
+
+We have five prizes of €500. And then we have 50 prizes of €10.
+
+And you wonder, okay, should I buy a ticket over here or not?
+
+Now first of all, I just stick this into a table over here, and, um, now I'm offering you a ticket for €5.
+
+So if this is not for charity or, um, for any other altruistic reason that you would want to buy a ticket.
+
+How do you now determine whether you should buy this ticket or not?
+
+Well, clearly it has to do something with these prizes that you can win over here because,
+
+no, there is the possibility of winning a price of €1,000, which is clearly more than €5.
+
+But there's only one ticket and there are thousands of tickets. Yeah.
+
+So and again, I'm assuming that one of these or that these tickets will be drawn.
+
+Right. So and what I'm assuming is that if your ticket wins the thousand euros, then you're no longer eligible for any of the other prizes over here.
+
+Okay. So how do we do this? Well, you're not going to be surprised.
+
+Expected value is going to give the answer over here. So how do we determine whether we should buy or not.
+
+Oh we're going to um we're going to apply the the equation that we saw previously.
+
+Now we don't have to sum over all the thousand events because only one, sorry, only three of the events have a probability that's greater.
+
+Oh, sorry. Have a price that's greater than zero. Yeah. For all the other tickets.
+
+Sorry. So, um, one ticket will get €1,000.
+
+Five tickets will get €500, and 50 tickets will get €10.
+
+So I have 56 tickets over here. That will get a price.
+
+All the other tickets give you nothing whatsoever.
+
+Now, what you can do now is you can look at. Okay, um, I'm going to define my events not as the, as the tickets that are coming up, but as the prices.
+
+So for each of those prices, I then need to determine its probability.
+
+So let's just start doing that. So for my first price over here I know that the value is 1000.
+
+And I know that the probability is one over 1000. So I fill over and over here.
+
+Second price was 500. And I know that there are five tickets.
+
+So the the chance is five over 1000.
+
+So I filled it in over here. And then I have my last one where I have a chance of 50 over 1000, and I have to multiply my by my value of €10.
+
+So that gives me the sum over here. Sum all of this up and do your maths and you'll find a value of €4.
+
+So this answers your question. Should you buy this ticket or not?
+
+The expected payout is €4 and I asked you to pay €5.
+
+So on average you'll be losing money.
+
+And of course, that's exactly what you would expect from a lottery because lotteries are not there for the participants.
+
+They're there for the people who organise the lottery. Okay.
+
+So, um, another important concept is variance.
+
+And we've already actually looked at covariance, of course, uh, as part of the uh principal component analysis that we did in each of the two.
+
+Now we're going to look at it a little bit more in detail. So what is variance?
+
+Well, variance you can think of as okay we now have an expected value.
+
+But of course we're going to expect deviations because we're not expecting that every time that we do an event we're seeing the expected value.
+
+And actually in many cases you will never see the expected value for any particular experiment.
+
+For example, for the die, we saw that the expected value was three and a half.
+
+But we can never roll a three and a half, so we are always expecting some sort of variation or variance around the expected value.
+
+And that's basically what gives us the definition for variance.
+
+So the variance is the expected deviation from the expected value.
+
+And how we determine that is we take or we first calculate or we try to calculate.
+
+So and we'll see now how we can do this in general. But we calculate the expected value.
+
+We then take experiments. And for each experiment we subtract the expected value from the outcome of the experiment.
+
+We um square that. And then we need to take an expected value again.
+
+Now we can actually, um, simplify this quite a bit.
+
+So what we're doing over here is we're taking this term over here, which is a square term.
+
+So I'm getting an X squared, I'm getting an x times E of x.
+
+And and that's over here but with a little twist. And I'll tell you what the twist is in a moment.
+
+And I have an x squared over here.
+
+Now the x squared is an expectation is acting upon that again.
+
+And that's why I'm getting the expectation over here. The x times x that I hat over here.
+
+So my cross term with the minus sign. The expectation that was outside the bracket also acts on that.
+
+Now you might think, well, must there not be an expectation of an expectation of X over here?
+
+Yes, but an expectation of an expectation of X is simply the expectation of X itself.
+
+So you don't get a second E of X over here. But what we do get then is the e of x squared.
+
+So that guy is over here. So this is a simplification of the first equation over here.
+
+And we can simplify this further because now we see that we have minus two an x squared plus an x squared.
+
+So one of those cancels against each other sorry against the other.
+
+So we can say that the variance in x is equal to the expectation of x squared minus the expectation squared of x.
+
+Now this is useful in your activity because this you can use to start calculating the um the variance that you find in your simulations.
+
+So when you run a simulation, end times and make sure that N is big enough, you can calculate an expected value e of x.
+
+Yes. Simply using the sum equation that we had previously or something very similar.
+
+Not quite the same because you don't know what those probabilities are. You can do the same thing for an x squared,
+
+because that's simply if you if you think in terms of the the the equation for the expected value, it's the exact same equation.
+
+But now with x squared instead of x. And then you just subtract the two from each other and you're finding your variance.
+
+Okay. Um, a little bit on the two tasks that we're asking you to do.
+
+So the first task is very much just about getting familiar with probability theoretical concepts.
+
+We're asking you to choose one of the options and please only do one in your notebook if you do more than one.
+
+Um, you may be downgraded on if you're making mistakes in one of them.
+
+So I would just stick to one. But do make sure that you understand all the other options.
+
+So I would say engage in the forums with, uh, peers in your group who have used one of the other examples now.
+
+And in these examples you look at different types of probability distributions. You're going to calculate expected values and standard deviations.
+
+And then you're going to obtain experimental results with a statistical power.
+
+And we're asking you to visualise the probability distributions as well.
+
+Like I said use one or do one option.
+
+But make sure that you engage with the other options that you understand what the uniform to normal and the binomial distributions are.
+
+Then for task two And this is really your third machine learning algorithm that you're going to plan to implement over here.
+
+It's called Naive Bayes and it makes extensive use of Bayes rule.
+
+Bayes rule is something that I will cover in the next few slides, I believe, but also next week a little bit more detail.
+
+For now on task two, I want to say the performance of your algorithm is not really important.
+
+It's more important that you understand how to apply Bayes rule in this particular algorithm.
+
+There are resources given and apologies. Originally the link wasn't working, but I've replaced it with a PDF and the link is working again for this.
+
+This step by step instructions of how to implement Naive Bayes.
+
+Now you're going to apply it to a spam filter. It is not important to do kind of what you would do in a real spam filter.
+
+And that is stemming words and getting rid of of words that are not important.
+
+We're not going to do any of that, and we're not going to look at punctuation. We're just going to look at the words as they are provided to you.
+
+So really, it's all about using Bayes rule and applying the steps that you find in this,
+
+um, uh, PDF that is provided with the step by step instructions for Naive Bayes.
+
+So don't overthink kind of the the the natural language processing element of the second task.
+
+Okay. And as promised, a little bit on Bayes rule.
+
+Now Bayes rule is really useful because what it allows you to do is this we can think of hypotheses and we can think of evidence.
+
+And what we can do with Bayes rule is we can say, okay,
+
+normally we are interested in understanding the probability that a certain hypothesis is true given the evidence that we have observed.
+
+Now normally this is very hard to calculate directly, but with Bayes rules we can kind of turn things around.
+
+We can calculate the probability that we see the evidence given our hypothesis, and we have to multiply that.
+
+Then by the probability of the hypothesis and divided by the probability of the evidence.
+
+And next week we'll see where Bayes rule comes from. What I want to do for now is kind of show how you can think of this Bayes rule.
+
+So for if we're if we're talking about the evidence and the evidence is if we think, for example, of a disorder, it's the,
+
+um, the evidence is that you shown the symptoms associated with a terrible affliction, but with many others as well.
+
+And I'll come back to that in a moment. The hypothesis is, well, I have this terrible affliction.
+
+Now, like I already said, the evidence can happen with many other causes.
+
+We'll see an example of that. Just a quick repetition of the definitions that I already gave.
+
+So I said the probability of the hypothesis is, for example, when we're talking about a disorder it's just the disease prevalence.
+
+So how often does this disorder happen in a certain population.
+
+I help you and someone is unmuting. So please mute yourself.
+
+And the evidence is just the probability that you see particular.
+
+Oops, sorry. The evidence is that you see particular symptoms regardless of the hypothesis that is, um, responsible for that evidence.
+
+And also that is generally known. And then this guy over here is so the probability of having the symptoms given that that the hypothesis is true.
+
+So again this is one of those conditional probabilities okay.
+
+As an example, you have certain symptoms, so you're sleepy, you're lethargic, and you're in a bad mood.
+
+Now this happens for 70% of healthy people.
+
+And I think we all recognise especially mornings where this might be the case.
+
+But you're one of these people that think, oh my gosh, if I have these things, then there's probably something really bad with me.
+
+And I think that perhaps I have lazy phenotypes. Now, we also know that 99% of sufferers will experience so.
+
+99% of people with lazy mentalities will have these symptoms.
+
+Over here will be sleep, you will be lethargic and will be in a bad mood.
+
+And we also know that the incidence rate is 1 in 1000.
+
+Now these are things that you just find in textbooks right.
+
+Or your doctor will know it because your doctor has seen loads of people with Lazy and Titus.
+
+He can go back over his records and go, well, of the 1000 people that I've seen, you know, on average one of those people has a friend, Titus.
+
+So that's my incidence rate. That's my P of h. But I have seen lots of people with the same symptoms.
+
+Um, and in this case, I'm actually only looking at the people that had different titles and of the people that had different titles,
+
+99% of these people had these, um, these symptoms over here.
+
+The evidence. So how can I use this now? I could make this type of a table.
+
+Let's say I have a population of 100,000.
+
+And if you want to use one of these tables and it can be of use in the exam, you generally pick a number over here that is handy and handy.
+
+Depends on the numbers that you find over here. Generally, quite big is handy because it means that you end up with whole numbers over here.
+
+So and we'll see what that means. So if I know that I have 100, a popular population of 100,000, I can start populating this table.
+
+And how do I do that?
+
+Well, I first started looking at this instance, right, because I said, okay, there's a chance of 1 in 1000 that I have lazy fatalities,
+
+so there's a chance in 1000 that the hypothesis I'm looking at this coin over here holds.
+
+Now, I have 100 and 100,000 people with a chance of 100,000.
+
+That means that 100 people will have the hypothesis. And that means that the other people.
+
+So 100,000. -100. So 99,900 people do not have the hypothesis of lazy vintages.
+
+Once I have determined this, and of course I chose this number to get round numbers over here,
+
+but also to get round numbers in the rest of the the rows over here, I now have the information that 99% of sufferers will experience the symptoms.
+
+So over here I have a row with people that have the symptoms.
+
+Over here I have a row with people who do not have the symptoms. I'm saying 99% of solvers.
+
+I had determined that I had 100 people who suffered from the disease.
+
+99% of those will have the evidence. Of course, I should see something happening over here now.
+
+And of course, I get my 99% over here for the evidence. And 1% of people do not have the evidence.
+
+So most of my table is filled in. Now, how or what do I do with the other table with the other column over here?
+
+I also said, well, the evidence is observed in 70% of healthy people.
+
+So 70% of this group over here will also have the evidence and the other 30% won't.
+
+So that gives me the numbers that you see over here. And what I can now do is I can start filling in this column over here.
+
+And we call these the marginals, because this number over here in the in the first row will be the probability that we observe the evidence,
+
+Regardless of whether you have the disease or not, or the probability that you do not observe the evidence,
+
+regardless of whether you have the disease or not. So it's just the sum of these two numbers over here, as you see over here.
+
+Now, with this table filled in, I can now start using Bayes rule.
+
+And before I do that I'm going to define some numbers. So I actually already had this right because I had it over here.
+
+But the probability of the hypothesis is this 100 out of my 100,000.
+
+So that was the 0.001 the this guy over here, the evidence term is going to give me the probability of the evidence given the hypothesis,
+
+because it lives in this column over here where I only have people who have the hypothesis who have the disorder.
+
+So this is my conditional probability over here. And I can see there's 99 out of 100.
+
+So that's 0.99.
+
+And then the last thing I have to do is I have to find my evidence which show the probability of the evidence is this number over here,
+
+divided by my complete population. And now I'm ready to fill in Bayes rule.
+
+So I'm just putting down Bayes rule over here again. So the probability of the hypothesis,
+
+given the evidence was equal to the probability of the evidence given the hypothesis by 0.99 over here times the probability of the hypothesis.
+
+My 0.001 divided by my evidence term, which I found from this column over here.
+
+And if you feel that, then you actually see that the probability of you having this particular disorder is actually really, really slim.
+
+And this is quite a common thing. We tend to, um, worry a little bit too much if we have particular symptoms.
+
+We tend to think, okay, if we have the symptoms, then surely we have to have that really rare disease, laissez faire And Titus.
+
+And actually this equation.
+
+So Bayes rule over here tells you that what actually the chance of having that particular disorder can still be really, really slim.
+
+And of course, that's driven by the fact that over here we have assumed that so many people have the same the exact same,
+
+um, evidence, the exact same, um, symptoms. Okay.
+
+So that was, um, an example of how you can use Bayes rule.
+
+Now going over to the questions that you put into the chat. So Muhammad was asking, how do I determine the number of bins?
+
+And then you said, um, should I do one per number on a dice?
+
+And yes, I would say definitely for a die, it would be a really good idea to have one bin per, uh, per number on the die.
+
+But in general, it depends on the type of data that you have,
+
+but also on the amount of data that you have if you have events that belong to a small countable set.
+
+For example, a day, then one bin per element is a really good idea.
+
+But if you have a thousand events in your set, then one bin or one bin per event may not be appropriate,
+
+especially not if you do not have enough data to fill all all of those bins.
+
+So then you may have to start thinking about fewer bins.
+
+Now, we've already seen that for continuous events we can't really think of, or we can't really speak of individual events anymore.
+
+So we have to, per definition, start binning between particular values.
+
+Sean asked, um, can I use subplots when I'm simulating for different n?
+
+And I would say yes, you can, but clearly demonstrate the relevance of those plots.
+
+So don't just throw a number of plots into your notebook and without explanation of what they mean.
+
+Do not let your characters guess. And Jane was asking for task one.
+
+Is there a difference in how the three options are graded? As in.
+
+Is there an easy and a difficult one? No.
+
+And of course, some of them may be easier than others, but this also depends on your experience with probability theory.
+
+And I would say choose one that you are less familiar with because in the end,
+
+the whole idea of the activity is that you learn and that you prepare yourself for the quiz at the end.
+
+Johnson asked, should we write code to calculate probability? No.
+
+The code should do a numerical approximation. So really it's a simulation.
+
+And then you can use a simulation to approximate your probabilities.
+
+But you should provide manual calculations for all the values that we're asking.
+
+And for that have a look at the post and the submit instructions that we're providing.
+
+Then Jamie was asking, what should plots look like?
+
+And that's quite an open question. Um, and I have paraphrased this a little bit, Jamie.
+
+Your question was was asked slightly differently, but I took it as you're asking what your plots look like and the plots,
+
+what they should do is they should visualise all the possible outcomes of the particular, um, example that you have chosen and their probabilities.
+
+Yeah. So it should be a probability distribution or a probability density that you are, uh, describing or that you're visualising.
+
+And um, in your question you were talking about binomial distributions, uh, and talking about an experiment with dice.
+
+And just be aware that the, that the binomial distribution is not the right distribution for that,
+
+because the binomial distribution is a distribution where you have a number of experiments where there are two outcomes possible.
+
+And of course, with a normal die, you have six outcomes that are possible. Later,
+
+I ask what is expected in the commentary on the difference between calculation experiment and
+
+she already said and really good idea is is it the impact of n that you want us to talk about?
+
+And I would say, yes, N is a really good candidate there,
+
+because the number of experiments that you're going to do is going to determine how accurate your numerical results are.
+
+And of course, you can figure out whether you have the right end by comparing your numerical results to what you have calculated.
+
+But there may be other elements to your experiment that, um, that are off compared to what you have, um, calculators.
+
+So I would say use this to reflect on the appropriateness of your approach in general.
+
+But yes, capital N. So the number of experiments is an important one here.
+
+And then Lydia, you have some questions about task two as well.
+
+So you asked me to elaborate on what or what do you need to do where I say,
+
+you also have to be able to learn from the new emails to the ones that you classify initially.
+
+And you said, well, should I then first train a classifier with the provided preview, spam and ham?
+
+Then use that classifier to classify my new emails, then train a classifier with the messages in new emails and then do the same thing.
+
+Predict on those new emails.
+
+It's very close, but what I would say is the the the the third step over here, what I really want you to do is to update your beliefs,
+
+and you can update your beliefs by adding the information that you're getting from your new emails to the information that you already has in your,
+
+um, in your approach.
+
+So in your approach, I'm expecting that you will create some sort of a data store that keeps track of the specificity of each of the words.
+
+And what I'm suggesting is that you make your code in such a way that you can update
+
+the specificity of that data store without having to create it from scratch,
+
+because think of it in the end, right? You are going to use our this, this type of a spam filter would be used when it has seen thousands of emails.
+
+And you don't want to say when you get a new email. Um, well, if I want to learn or if I want to update my algorithm for this new email,
+
+you don't want to add that email to the old emails and then run the whole machinery again.
+
+Now you want to use the model you have already created,
+
+and just update it for the new knowledge that the new email that you have received is either a spam or a ham message.
+
+You also asked is there a need to use log Probabilities. No there isn't.
+
+But it will be discussed next week and I will explain why log probabilities are often used instead of probabilities themselves,
+
+and why it is possible in Naive Bayes. And you also ask, should I remove insignificant words?
+
+And the answer there is no, that's not necessary. We keep it nice and simple, so just use the data as provided or use the words as providers.
+
+And that's it.
+
+So you don't have to remove particular words that you feel are um, not are just generic words that could appear in by in both spam or in a ham email.
+
+No need for that. And then your last question was about the threshold, because I'm saying, well,
+
+you can't choose a suitable threshold to determine your specificity and or your, your hand value of the message.
+
+And this is something that we have already discussed when we were talking about logistic Regression,
+
+where I said that you can in general choose a particular threshold.
+
+Now, the threshold that we're talking about is the one on the right hand side over here.
+
+So the default threshold is saying well the probability is between 0 and 1.
+
+So I'm saying that if the probability of a particular message um sorry I should be pointing over here.
+
+So if the probability of a certain message that it is spam is greater than 0.5, then I consider it to be a spam message.
+
+But if you say, well, I don't really care if a few spam messages go into my inbox,
+
+I prefer not to miss a real hand message that happens to be, um, um,
+
+that happens to be classified as spam because the specificity was, for example, 0.6, you could increase this threshold over here to, for example, 0.7.
+
+So this is very much a choice for you. And that's what I mean by choosing a suitable threshold.
+
+So you can play around with that if you like. Okay, so those were all the questions that I found in the forum.
+
+And now I'm going to have a quick look to see in the chat if there are other questions.
+
+So how much was asking what the rest of the master's degree continued this space moving quickly between topics?
+
+Um, yes it will.
+
+Um, and you're saying I feel we need to spend more time practising actually applying what we learn.
+
+Also, will the learning just always be based on YouTube videos? And in most cases it will be mixes.
+
+So we're using our own videos, but also YouTube videos where we feel that the YouTube videos are really good resources,
+
+but that differs from module to module.
+
+But yes, you should expect a high pace, but you should also realise that this is probably your first module in a long time.
+
+I would imagine for most people that have been out of education for quite a while.
+
+So there's also an element of again, getting used to studying, and I often hear that people find the pace in this first module very high,
+
+but then they really get used to it and are actually happy enough with the pace.
+
+And I'm just looking at J cos he's given some suggestions for other resources.
+
+And thank you very much for that.
+
+J go now just saying, should we use the random seed function to ensure we get the same result each time to match our hand calculations,
+
+or are we to keep it pure random?
+
+So I would keep it pure random nature, because if there are a big deviations between your calculations and your randomly,
+
+or the results you get from your simulation,
+
+then you may actually be doing something wrong and that something wrong can be something in the simulation itself.
+
+It can be something in the calculations, or it can have something to do with that capital and the number of times that you're running the experiment.
+
+So you do expect that if you run the experiment a sufficient number of times that your
+
+simulations or the simulation results come very close to what you have calculated.
+
+So no need to set the random seed. And Aaron, it's a good thing that this is recorded.
+
+So you can look back over the video. But indeed I wouldn't use the binomial distribution for the dice option.
+
+And then um, Bharathiraja or Raj I believe we emailed Raj, so I think I can call you.
+
+Raj asked at what point does increase the number of simulation trials produce negligible improvements in accuracy and how could this be measured?
+
+Well,
+
+that's really a question that I'm going to answer by saying have Ashish try a few different end and see how the results change as you're increasing n.
+
+And if you want to do this for yourself, you could even plot it.
+
+I'm not suggesting that you have to hand that up, but if you want to figure out before you do,
+
+before you choose your final n, what n you should choose, you could plot it,
+
+for example, or you could just look at the numerical difference between the values that you're getting from your experiments,
+
+and that you have calculators. And there is no general answer to this.
+
+It really depends on the type of experiment that you're looking at,
+
+how many times you have to repeat it before you get something, before you get simulations that you can trust.
+
+So I think the option is behind this binomial by defining in the following manner.
+
+Um, yes, that is possible.
+
+Indeed, yes. So that's a good point. I hadn't thought of that.
+
+And indeed you could do that. So Lydia is saying that she's going to define, um, not the, the, the, the face of the day as an event.
+
+But she is going to define two events where one event is the set of all the numbers that are either smaller than three or greater than ten,
+
+and the other one is those in between. And in that way, you can indeed think of it as a binomial one.
+
+And then you have to determine what are the probabilities of that event that you call one and the event that you call zero.
+
+Um, Dave is saying, I assume that the dice one was born from us.
+
+If the roll of the two dice is a true or false outcome, for example, less than three or more than than ten or it's not.
+
+So I think I have or actually, Lydia has clarified for us that indeed you can think of this as a binomial.
+
+I would think of it in a different way.
+
+You can think of it as a, um, basically a transformation of a uniform, um, Distribution because a dye is associated with a uniform distribution.
+
+But indeed, you can also think of it in the way Lydia is thinking of it.
+
+But of course, under the hood you are then still using the uniform distribution to come up with the two probabilities that Lydia is,
+
+um, uh, is defining. Zacchaeus is asking.
+
+The Monte Carlo simulation also calculates possible outcomes. Is it similar to the Bayesian model?
+
+So, um, a monte Carlo simulation or Monte Carlo is just a way of, of simulating.
+
+So Monte Carlo experiments will give you outcomes.
+
+Um, Monte Carlo is used extensively in Bayesian approaches.
+
+So there's definitely a link. But I wouldn't say that it's similar to a Bayesian model.
+
+So the the, the Bayesian model has nothing to do per se are the Bayesian.
+
+The naive Bayesian model that you're working with in this activity has nothing to do per se with Monte Carlo simulations.
+
+But and you'll see this in the coming module that I linked earlier on or that I mentioned earlier on in the, in the tonight in that module,
+
+you may see that if you want to, um, use Bayes rule in your machine learning model,
+
+you may have to resort to Monte Carlo simulations to to do particular calculations.
+
+Okay. Lydia is saying I had a very similar approach. Saves a lot of time redoing it as a uniform distribution.
+
+So I'm not sure if you're saying that you are now redoing it as a uniform distribution, or that you found the,
+
+um, a big because you found the way you did originally more difficult that your parents comment on mine.
+
+Okay. Oh, sorry. Indeed. Sorry. Excuse me. Yes, that's indeed Aaron saying it.
+
+Um. So. Yeah, the way I've done myself is with is with uniform distribution, I think.
+
+Aaron, you're saying that you find the uniform distribution easier to think about, and that's indeed how I would think about it.
+
+Um, and my suggestion here is. But but, Lydia, you may well have, uh, you certainly have an approach that works as well.
+
+And, uh, but I think it depends a little bit on how use you are in dealing with probabilities.
+
+But if you think of it as a uniform distribution, you can create a table of outcomes.
+
+And for each of these outcomes it's relatively straightforward to determine the probability.
+
+And then you can more or less read off from the table what the probability is that I'm asking you for,
+
+but up to yourself how you want to approach this. Okay, I see no more questions.
+
+And I do see that we have run out of time and I'm happy to take more questions.
+
+I see that Jonathan has a comment, so I'll leave you read that yourself.
+
+And if there are further questions, if you can just quickly let me know that you're still thinking or typing,
+
+because otherwise I suggest that we stop the recording to keep it as short as possible.
+
+And I see nothing coming. So what I'll do is I'll wish you a lovely evening.
+
+Best of luck with the rest of the activity, and we will be talking to each other again on Tuesday.
+
+Take care all. Bye bye. Okay.
+

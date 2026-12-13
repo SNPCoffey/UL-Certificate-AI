@@ -1,0 +1,1339 @@
+[Auto-generated transcript. Edits may have been applied for clarity.]
+So welcome everyone to week six of C 421.
+
+What I would like to do in this session is go over Bayes rule,
+
+and then also show how you are going to apply that in the Naive Bayes classifier that you have probably already been working on.
+
+And of course, I will then answer your questions as well.
+
+And before I go there, quick notification. So you may already have seen that grades for the exam 1852 are now available to you.
+
+A few of them are missing because there were a few grades that weren't complete, so I've asked the moderators to to finish those.
+
+So if you're great isn't visible, maybe you have a day or so patience, and if it is not there, then please check with your moderator.
+
+And also to say that this week's lunchtime support session will be on Thursday around lunchtime.
+
+And that is because on Friday I will be flying to Australia for a conference.
+
+It's a good life in the University of Limerick, right? I want to, before I go to Beirut, go really quickly over the chain rule for probability,
+
+just as a really quick reminder, because this is important when we're talking about Bayes rule.
+
+So last week I gave this example saying, okay, we have this space.
+
+And last time we saw that we can think of this as omega, the whole space of of all the options.
+
+And we said, we have 11 tickets for a lottery numbered one through 11.
+
+And in addition to you being able to buy one of those tickets or having the events one 311 we also have two other events and we call them A and B,
+
+where A was a more expensive ticket that would pay out if you have numbers,
+
+if one, number, one, two, three, 4 or 5 or is drawn and B is the ticket where four,
+
+five, six and seven are drawn for any of those numbers, that one would pay out.
+
+So we then said, well, if you look at the probability of a happening, well,
+
+that's just simply the number of events that are inside a divide by all the events.
+
+So let's find out of 11. But now we could also define this conditional probability.
+
+And that had to do with if we know that event B has happened, what can we then say about the probability of A given that we know that B has happened,
+
+but then we can say, okay, because B has happened, we need to be somewhere in this smaller space.
+
+So we know that 4 or 5, 6 or 7 has happened. We know that the events four and five belong to the event A and the,
+
+the two other events, six and seven, that it could have happened do not belong to a.
+
+So there are two events that would have given us this, um, this probability that A has happened out of the four events in total.
+
+So we get this two out of four. We could also have looked at this as saying, okay, well that's that two out of the 11.
+
+So this was two out of the 11. And these four over here are four out of the 11.
+
+And with that we could rewrite this as the probability of A and B happening.
+
+So that's the small intersection over here of the two um events A and B divided by the probability of b.
+
+So this is our chain rule of probability. Now we're going to look at what Thomas Bayes did with this.
+
+Now when you see people having a slide with Thomas Bayes like a do over here, they normally have this image over here.
+
+But there's not entirely sure that this was indeed Thomas Bayes.
+
+But I'm sure that if you see another slide with Bayes rule, you'll see this image again.
+
+More importantly, what is the equation? So.
+
+Thomas Bayes said, well, if we are interested in determining the probability of a certain hypothesis given that we have observed certain evidence.
+
+So again one of those conditional Probabilities. Then this is generally very hard to determine directly, but we can turn this around.
+
+We can look at the probability of the evidence given a hypothesis. We can look at the probability of the hypothesis itself.
+
+And we can look at the probability of the evidence occurring.
+
+And if we take this together in this equation we can determine the probability of the hypothesis given that we have observed an evidence.
+
+Now how did he come up with that so quickly putting my image over here as that probability of that sorry the conditional probability.
+
+Again, we can think of that as that chain rule in two different ways.
+
+We can think of the probability of a given b equals p a and b divided by PB.
+
+But we can also think of the probability of b given a.
+
+So but that is basically the same or almost same equation.
+
+Not not the same equation. It's again p a and b. Of course you could also read this as pb and a.
+
+But that's the same thing that just this is the probability of both of them occurring, in this case divided by the probability of a.
+
+So what you see is that I have. I could rewrite this as two equations for the probability of a and b as I do over here.
+
+So now you see two two equations for the probability of a and b.
+
+So I can set them equal to each other. So now you can see that I can start doing something nifty over here.
+
+And that is just bring the probability for example.
+
+In this case I say I want to have the probability of a given b.
+
+So this guy over here I know that this term is equal to this term.
+
+So I just bring PB to the other side. So that's what I've done over here.
+
+So I've divided by the probability of b. And this you recognise as the the Bayes rule over here.
+
+So you see that Bayes rule actually directly follows from this chain rule for probability theory.
+
+So we are going to use that in the Naive Bayes classifier, but it's of wider interest when we're talking about machine learning,
+
+specifically when we're talking about probabilistic machine learning. And generally the way you see this rule interpreted then is as the following.
+
+So when we're talking about the probability that we're interested in the probability of the hypothesis,
+
+given the evidence term, we call it the posterior probability.
+
+And I'll say in a moment why we call it the posterior probability actually almost immediately because we're thinking of this as the prior probability.
+
+So before you have observed any evidence, what do you think is the probability of the hypothesis.
+
+That's what this guy over here says. So that's your prior probability.
+
+And then when you have observed evidence your beliefs change.
+
+And that's why it's called posterior. So posterior is after the fact after the fact of having observed your evidence.
+
+Now the other two terms. So I already spoke with the evidence. So the term over here is just the probability of the evidence occurring.
+
+And we'll see in the example for the, um, the spam filter how we can calculate this.
+
+And then we have this term which we often call the likelihood. So the probability the conditional probability of observing the evidence.
+
+If you know that the hypothesis is true in that particular case okay.
+
+So those are the important terms. And just as an entry exam last week we looked at this tabular way of arranging
+
+the information that you may be getting when we are looking at problems.
+
+For example, when you want to determine someone has the symptoms of a particular disorder,
+
+what is the likelihood that indeed or what is the probability that you need to have this disorder.
+
+And for that that table can be very handy and it may well be part of your last exam.
+
+Okay, so why is Bayes rule so important? Well, I already said a whole branch of machine learning is based on it,
+
+but the reason for it is really that you can think of probability theory in two ways.
+
+You can think of it in the frequentist way, and the frequentist way is based on observations.
+
+So your probabilities are based on observations. And in the last Q&A session we saw how we can then count events.
+
+And with and once we understand how to count these events, we can figure out how to calculate the probabilities very often.
+
+Now in the Bayesian approach you base your probabilities also on data of course.
+
+So there will be an element of counting but also on beliefs. Now why is this important.
+
+This is important for things like this, this this this slide you used last year as well.
+
+But unfortunately it is still relevant because again, Trump was hoping for the Nobel Prize.
+
+Now, can you, in a frequentist way, can you determine what the probability would have been for Trump getting the Nobel Prize and the the,
+
+the the answer there really is no, because Trump has never received a Nobel Prize.
+
+So how can you determine that he would receive a Nobel Prize? What I could also have put in over here instead of this image,
+
+is the probability that AI is going to annihilate mankind, which people now put at between 10 and 25%.
+
+Right. But again, from a frequentist perspective, we can't really reason about it because it has never happened before.
+
+And that's where this Bayesian approach comes in, because you can think of probabilities as beliefs.
+
+And I didn't say this when it pops up, but what you would then do is you update your beliefs as you are observing information.
+
+Okay. So in your spam filter, how are you going to use that?
+
+So what I want to do now is just run through basically the whole spam filter that I'm asking you to implement in detail in task two.
+
+So imagine that you have received a number of email subjects and you see them over here in this in this table over here.
+
+So you have received three ham messages with these subjects and four spam messages with these subjects over here.
+
+And how do you know that they're ham and spam?
+
+Well, you know, once you open the email, right, you read it and then you then you generally know, okay, this was a ham or this was a spam.
+
+And of course, in this case, I'm just focusing on subjects only just to keep this a, um, a small enough exercise.
+
+And the same for the activity that we're trying to keep it relatively small so that you can see the concept
+
+rather than having to get lost in all the natural language processing that you might be able to do.
+
+Now, just to show what you would be doing in terms of natural language processing, but it's not required in task two.
+
+But you would do things like removing common words and like it says over here, articles and pronouns generally.
+
+We're not that interested in in them removing capitalisation.
+
+That's also the answer to one of the questions that you asked. We're removing punctuation.
+
+Punctuation, sorry. And generally we would stem the verbs.
+
+So we're only looking at the first part of the verb. Now like I said, that's not required in task two.
+
+But this is what it might look like for this particular example.
+
+So for example, for the first subject we've removed the capital O and we've removed the plural s over here and over here.
+
+And we've re sorry we've removed the word for as well.
+
+So this is what we're ending up with. And we can try that.
+
+Or we can do that for all of the other subjects. And we're ending up with information like this.
+
+Like I said, you do not need to do this as part of your activity.
+
+but this is what this might look like. Okay, so once you've done this, we can start doing what you do have to do for your activity.
+
+And that is basically create your database with the information that you're going to use to inform your beliefs.
+
+So how do we do that? Well we're going to calculate the probability of a word appearing in an email subject.
+
+So what we say is okay we have our three ham messages over here.
+
+And I see that in one of those the word old pops up.
+
+So that's the chance of 1 in 3. I see that the word book pops up in all of them, so that's the chance of three and three, etc..
+
+Okay, so let's look what this looks like and here we go.
+
+So I just did it by hand. Therefore the words also. And these I see for the ham I had one occurrence for spam I had zero occurrences.
+
+And of course, you can do that for all of these words over here.
+
+It's just a matter of counting them and keeping in mind that I only count the word once for each of the subjects,
+
+and then I can say, okay, well, I know that I have three Hamm emails.
+
+So if my word old appears in one of the three ham emails, then the probability of of of seeing the word old in a ham email is simply one over three.
+
+And I filled in for all the others as well. And you see that in some cases I have zero probabilities.
+
+And we'll come back to that. And of course, you can do the exact same thing for the spam emails, and it's the exact same story.
+
+But now we have four emails. So the, the we're dividing by four over here and over here we're dividing two by four.
+
+So we get one over two okay. So that's fine.
+
+Now this is a really important part of your solution.
+
+So this really encodes all the probabilities that you're going to use to solve the problem.
+
+So to solve the problem, what are you going to do? Well, we have to look now back at the, um, the Bayes rule.
+
+And in Bayes rule, we needed three quantities. We needed the prior, we needed the likelihood, and we needed the evidence term to start with the prior.
+
+What might this look like?
+
+Well, I introduced the prior as this probability that you that is basically that forms your belief before you've seen anything.
+
+Well not not anything. All you know is that you have received mail.
+
+So I don't know if you still have it. I certainly don't, but certainly when email was still cool to receive, I think we all had these,
+
+um, these notifications on our laptop saying or our computers saying, Bing, you have a new email.
+
+So at that moment in time, so you haven't seen the subject, you've seen nothing about the email.
+
+What is your belief about whether it's going to be a ham or a spam email.
+
+Now, what we could use is we can go to our back to our database and say over here and just say, well,
+
+I don't know what words are going to be in this message, so I don't have to look at those words.
+
+But I know that I've received three emails, three ham emails, and I've received four spam emails.
+
+So I know that based on that, I should expect that the probability of receiving yes,
+
+not a ham meal Ham email is three out of seven and a spam email is four out of seven.
+
+This is one way of informing your beliefs based on the emails that you've received so far.
+
+However, you could also base this on the day of the week if you feel that you're getting more spam emails, for example,
+
+on a Friday or a Monday, or you could be more vigilant because you just received an email from your IT department saying that it's spam week.
+
+You know, it's people are very active sending spam emails. Or you could say, well, I really don't know.
+
+So I'm going to say it's 5050. So this is what we call an uninformed prior.
+
+You just do not push any extra weight on ham or on spam.
+
+You can do all of these because in the end, it's just a belief.
+
+It's the belief that you feel is most appropriate in your particular situation.
+
+But in the end, you have to come up with some sort of a probability for those beliefs.
+
+Okay. So we have our prior.
+
+So that's this guy over here. We're looking now for the probability that we're getting a spam message given that we're observing a certain word.
+
+And in this case we can think about a word because we have two subjects where we have three words that are not in our database.
+
+They don't appear over here. So it's relatively simple.
+
+We can just look at one word. So we have two word books over here. So we take the, the, the the singular over there.
+
+So just book. So we look in our database and we use Bayes rule over here.
+
+So we know that we need to look up the probability, the likelihood or the conditional probability of the word book appearing.
+
+Given that it's a spam message times the probability of a spam message divided by the probability of that word.
+
+Now how do I go about that? So the probability of the words given spam, I can read off directly from the table.
+
+And this actually should say p word given ham for this guy and p word given spam apologies.
+
+So the probability of the word book given spam is 1 in 4.
+
+As I see over here, the probability of spam was I'm going to go with my beliefs.
+
+That is based on the emails that I've already received. So that's four out of seven.
+
+And then the probability of the word is a little bit more difficult.
+
+So let's pop something up for that, because what we can actually do is we can say,
+
+well, the probability of the words happening is equal to the sum of two things.
+
+I'm either dealing with a spam message and I get that with probability spam.
+
+And in that case, the probability of the words will pop up with this conditional probability,
+
+or have a ham message which will happen with the probability ham.
+
+And in that case, the the probability of that word occurring would be this.
+
+This likelihood, the conditional probability times the probability that it is a um, a ham message.
+
+So in this case, my evidence term over here is completely determined by these two options.
+
+Over here there are no other options. And now I can just read these off from the table again.
+
+The first one I don't even have to read off because it's already over here. And the second one I can just read off.
+
+So again it's the word, the word book. But now for the ham messages. and I see that I have a probability of one for that.
+
+So let's fill that in. So I have one quarter by four over seven and a term.
+
+I have it over here again. And I have my probability of one times three over seven for the the prior probability of receiving a hand message.
+
+And if this if you work this out, you'll see that you're getting a probability of a quarter.
+
+So in this case I would say, well there's a 25% chance that I have a spam message based on the fact that I observed the word book in my subject,
+
+and I just choose and again, it's it's basically a choice, but I choose to observe all the other words because I have no information on them.
+
+Okay. So that's fine. So this is the example we just did.
+
+We have only one word in our dictionary. So we can determine based on one word what the probability is of a spam message.
+
+But let's now look at this new message where we have the subject.
+
+New books for all books. Now again, we'll probably ignore this for as one of those words that are not really important.
+
+But now suddenly we have the word book in our table.
+
+Over here we have the word old and we have the word new. And there are all parts of the subject over here.
+
+So now I need to calculate the specificity for each of those words.
+
+So the the specificity for the probability of the message being spam,
+
+given that we observed words also is easy because we have the probability of zero over here.
+
+So there's a zero over here. So this whole term will be zero.
+
+Nice. That's an easy one.
+
+If we look at the probability that we get a spam message given the word new, then we can do what I did on the last slide as well.
+
+So we just start filling in with the column that we see over here.
+
+So we see a likelihood of a quarter and a likelihood likelihood of two thirds.
+
+and we still have those priors of 4/7 and 3/7.
+
+So I'm just filling that in over here. And if you work this out,
+
+you'll get a probability of one search for the the probability of this message being spam given that we've observed the word new.
+
+Now, if I also do this word for the word book, and I get the value that we already had on the last slide, so I won't go through that again.
+
+But that's one fourth. But now we have a bit of a little bit of a conundrum,
+
+because what do we believe is the probability is zero one third or one fourth that this is a spam message?
+
+Clearly we can't determine this by looking at the words individually.
+
+We need to start combining them in some way. Now last time we spoke of independence.
+
+And if we if we and this is a hint, uh, At, or kind of a wink to the name of the algorithm that we're going to use.
+
+But if we naively assume that all of these probabilities are independent, then we know that if we say, well, if all the words appear,
+
+then we can just multiply all of these probabilities over here and we'll know the probability for all of them appearing in our,
+
+um, in our subjects or sorry, we know that we know the probability of having a spam message, given that all those words appear in the subject.
+
+But we also see that we have a problem then, because we're going to multiply by zero, right?
+
+So there is an issue there. So we have already identified a problem there that will come true in a moment.
+
+But the the high level problem is looking at multiple words.
+
+Now we could of course say, well, let's just store all the subjects that we are going to find in a table,
+
+but that's going to be a massive table because even for the few words,
+
+the seven words that we have in this example, um, if we we would have 127 entries in that table instead of the seven that we have now.
+
+Why is that? Well, if we have seven words, then a subject could, uh, could consist of one word.
+
+So then we have seven. Choose one options. We could have a subject that consists of two words.
+
+So we have then seven choose two options etcetera etcetera etcetera until we have the seven, two, seven.
+
+So we're using all seven words. Now I'm not actually um looking at the order of the words over here, so there might even be some more.
+
+But um, if you work this out, you would have two to the power of n minus one options.
+
+And that's how we come up with 127 entries over here.
+
+Because the option n choose zero is not allowed, because that would mean that we have a subject of zero words, and that is not a subject.
+
+So but really the important thing over here is that instead of going from a table with seven rows, we're going to a table with 127 rows.
+
+So we're getting a massive table. And this is only for seven words.
+
+And clearly you can have many more words in subjects. So that's one problem.
+
+The other problem is how do we deal with zero likelihood. And on the last slide I kind of illustrate why that is a problem.
+
+Because suddenly it would mean that we think that our probabilities are equal to zero.
+
+And that's not very informative most of the time. And then also how do we deal with small likelihoods.
+
+And I'll tell a little bit more about that on the next few slides.
+
+But I'm first going to do is look at how we can combine the words in a subject to say something about the publicity of the message based on our words.
+
+And for that, I'm going to look at my trusty table over here again, but I'm going to kind of coach the subjects in a different way.
+
+So I'm going to say, well, okay, I have these seven words over here.
+
+And what I'm going to say is if the word appears in my subjects, I'm going to use a tick mark and otherwise an X.
+
+Or I could say, let's just think of this as a binary thing.
+
+And I'm thinking of this as a vector now. So um, and the vector is the.
+
+So the first location is for the word all second locations for the word book, etc., etc., etc..
+
+And then I can say, yeah, I have ones over here to indicate that these three words appear in my subject.
+
+Okay, great. And with this I can now start writing down the probabilities mathematically and in kind of a short form.
+
+So I can say that the probability of, uh, receiving a spam message,
+
+but given that we have observed certain evidence is equal to the probability of getting a spam match Given that factor that I've just defined.
+
+Okay. So and now of course we wanted to be able to determine that probability.
+
+So what are we going to do. Well we are going to make use of uh, some of the rules that we have already determined.
+
+So I have Bayes rule over here. And now I have the chain rule in two different flavours.
+
+So really, this is just this rule rewritten right with the probability move to the other side so that I have p,
+
+e, a and b on its own on the left hand side. Now what we're going to do now is first of all apply Bayes rule.
+
+So we say okay, we want to know what the probability is that we have a spam message.
+
+Given that we've observed this particular, um, subject and now encode it as this vector.
+
+And using Bayes rule, I can say, well, that is the same as finding the probability Of observing that factor.
+
+And now I've said a, b, C, d, so there's not the same number of elements I've lazily taken out all the ones that are zero,
+
+but added one extra for the, um, the,
+
+the illustration or the demonstration that I want to do now, but I've just filled in a base row over here,
+
+so I'm getting that, that, that prior term over here and then the evidence term over here.
+
+Now, what I'm going to do now is I'm going to focus in first of all on the numerator over here.
+
+So this guy over here and I am going to rewrite this.
+
+Now what I'm doing over here is I'm just taking that numerator. And now again using my rules over here so I can say okay I have a p a b c d given s.
+
+And the PS just appears over here again. So forget that for the moment. So I'm looking at this term over here where b is equal to s.
+
+So I can rewrite that like so.
+
+So all the terms that I had over here on either side of the conditioning line, the vertical line, just end up as ends in my probability.
+
+And in this case I'm indicating the ends with commas. But then I need to divide by my the p of.
+
+So for b I had taken uh sorry I had an S over here, so I needed to put in.
+
+That's over here as well into the normal denominator.
+
+Okay. So that's the first thing I'm going to do. And what I'm going to do now is I'm actually going to say, okay,
+
+what I want to do is I want to determine the probability of a given all the other information that I have.
+
+And again, I can use the equations that I have over here because.
+
+And now I'm going to use this equation over here. But on the left hand side of my um my conditioning line, I'm only going to keep a.
+
+So let's see what that looks like. So that looks like this. So like I said, I'm moving to B, C, D and S to the other side of the conditioning line.
+
+But that then does mean that I need to think of all of these as the B term over here, my equation.
+
+So I need to multiply it by it as you see over here. So I'm multiplying by b, c, d and s.
+
+And now I'm going to make a simplification because I would like to be able to quantify this term over here.
+
+And then we'll see what I'm going to do with this term over here. But really you're going to see there's just a rinse and repeat.
+
+And to be able to say to or to be able to quantify this term over here and let's just see what we have over here.
+
+Right. So this was the probability of a word given all the other words in the subject and the fact that it's a spam message.
+
+What I'm going to say now is that I'm going to assume that if that the probability of observing this word,
+
+given that, I already assume that it's a spam message is independent of observing all the other words.
+
+So what I'm going to say is that rather than having all the evidence terms over, I'm going to say, well,
+
+this A is independent of B, C, and D, given that I already know that we're looking at an at a spam message.
+
+So given s over here. And that's why they can drop out over here.
+
+Now that is really useful because now I recognise this as one of those terms that I've already calculated on the last few slides.
+
+This is just the probability or the likelihood of a word given a spam message.
+
+Okay, now I want to be very clear. This is a simple simplification.
+
+It's the naive assumption of A, B, C, and d being independent of each other.
+
+Given that we know as we are, given that we know that it is a spam message, I should say, but that is an assumption.
+
+And because we often just assume it without knowing that it's true.
+
+We call it naive. And that's what the term naive. Base is from.
+
+And often it's not entirely true, but it's close to the truth.
+
+So it generally works quite well. Okay. So we have simplified things a little bit.
+
+We know this red term over here. But we still have this term over here.
+
+But that's okay because really now it becomes a rinse and repeat. Because now we can apply this equation again.
+
+And oh and what we do is we keep B on its own on the left hand side of the conditioning line, and the rest goes to the other side.
+
+So we get this term over here and I've left in the rest of course.
+
+Otherwise my maths wouldn't be correct. But again I'm saying okay, I'm going to assume that B is independent of C and D given s.
+
+So I can just get rid of these in this particular equation over here.
+
+But of course. Um. So that's my equation over here.
+
+But then I have to do this once more for the term that I had over here, the PCD and S.
+
+So I'm getting rinse and repeat. I just applied this over here again.
+
+Again I'm saying well, C is independent of D so I can simplify this as PC given s.
+
+And then all that's left over in this term. And again I'm applying the equation over here is my PD given s times PS.
+
+So what we're recognising is now that we can think of this term over here the probability.
+
+And now I'm rewriting it as x. So these are my words over here.
+
+Given s is equal to a product. So that's my capital Pi over here for over all the words in the subjects.
+
+And for each of those I have one of those likelihoods or one of those conditional probabilities of the probability of the words given s.
+
+So now this really difficult term over here is much easier.
+
+It's just a multiplication of loads of terms that I already know because I can read them directly from my table.
+
+Okay. So that's great. So going back to my example over here.
+
+So I now know that I can write this as a probability of the three terms over here.
+
+Like I already kind of suggested earlier on when I was saying hold on, we have a problem with zero and we still have the problem.
+
+Right? Because one of the terms over here is now going to be zero.
+
+That's not good. Um, okay. So what are we going to do about this?
+
+So, um, just just giving you my evidence over here just as a quick reminder.
+
+And now I'm filling out the equations over here to show this product over here is just the products of those words that we already sorry,
+
+the the probabilities or the, the conditional probabilities of those words that we had already looked up and we see,
+
+okay, one of them is zero over four. So that's not good because that's going to give us a zero over here.
+
+Yeah. So that's our first problem. How are we going to deal with these probabilities where one of the terms gives us a zero term?
+
+Okay. And for that I am going to go to another example where it is also important to kind of illustrate this or to,
+
+to kind of, um, show why you might want to do or might want to use the solution that we're going to use over here.
+
+So imagine you have a, um, a bag with 30 items of fruit, and you know that you have ten apples to apples,
+
+ten pears and ten bananas, and you're going to pick a piece of fruit out of this bag,
+
+and you want to determine the, um, the you could think of this actually as, let's say that you do not know how many of each of them are in it.
+
+So you want to determine the ratios of these things by looking at what you're picking out of the bag.
+
+So that's that's a different way of saying, okay, what is the probability of picking a fruit out of that bag.
+
+Um, if it's if you can't look into the bag, your first pick happens to be a banana.
+
+So what do you now think for the probability of fruit? Well, you've only observed that you've picked a banana.
+
+And the only way to now start quantifying this unless you want to come up with a belief.
+
+But let's do that. Not do that for the moment and say, well,
+
+I could only look at the the fruits that I've picked or the number of fruits that have picked divided by the number of picks.
+
+So based on that, I would say what the probability of, of there being apples in this bag over here is zero, because I haven't picked any apples yet.
+
+The probability of a pair is also zero for the same reason, and the probability of a banana is one.
+
+Now, clearly this doesn't make much sense, right? Because, you know, I mean, we maybe we were told that there were different fruits in it,
+
+but now our our mathematics tells us that the probability of a banana is one,
+
+so that doesn't leave any opportunities for there being apples and pears.
+
+So that's not generally a very useful thing. Now what we can do instead is we can use a smoothed probability.
+
+Now let's try for that smooth probability. Just adding one.
+
+Both both above and below the fraction. And why would I want to do that.
+
+Well that means that at least I'm getting a non-zero probability for my apples.
+
+I'm getting a non-zero probability for my pears, and I'm getting a non-zero probability for my bananas.
+
+So that is useful. But I have another problem now because if I look at the sum of these probabilities.
+
+Yeah. Over here the sum was one as you would expect for a distribution.
+
+But now I have a sum that sums to two. So I have a problem.
+
+You might think okay, well let's just sort that I could divide by two over here, but I can sort it in a slightly different way as well.
+
+And this is exactly what we're going to do over here as well.
+
+So rather than just dividing by two over here, but would more or less give you the same result,
+
+I'm going to leave my one over here and I'm going to put it in a three right now I'm going to do that without without reasoning for the moment.
+
+But I'm going to show you that this works out really well, because now that means that the probability after my first pick.
+
+Yeah. Remember I've only seen a banana so far. So I've picked zero apples.
+
+So, um, the probability for my apple is that one that I got from here.
+
+Yeah. The one that I just added divided by one plus plus.
+
+Sorry. The number of picks plus three. So that's four. So one and four. Same for my pears.
+
+And if I do this for the bananas that I had picks I got two over four now.
+
+And this is quite nice because now my at least I have a proper probability distribution again.
+
+Right. It sums to One.
+
+Now, the general trick here is that you use and we call this Laplace smoothing, where you say, I have a certain alpha and I have an alpha times D.
+
+And the general trick here is that you use that, you start counting, um, the words which adds one or you count, start counting at one.
+
+So that's what we did over here. We started counting at one instead of at zero.
+
+But then you add to the denominator the number of classes that you may expect.
+
+Now in this case we had three classes because we had apples, pears and bananas.
+
+So we put in a three for the emails. We'll do two because we have two classes.
+
+We have ham and spam. So if you want to prevent these types of zero probabilities in your spam filter, you can do this over here.
+
+So this is an example of Laplace smoothing where like I said.
+
+And by the way you can use other values for alpha as well, but often you'll see a one over here.
+
+Just add one to it. And then in the denominator we just add two for the number of classes that we're looking at.
+
+Now is is this a is this a proper.
+
+Is this the real sorry. Is this a real probability? I should say no,
+
+but it's a it's it's an approximation of the probability that works really well because it prevents us having those zero probabilities.
+
+And like I said earlier on, really what we're doing over here is we're encoding beliefs.
+
+Yeah. And we have to recognise that everything that we've done so far is already a real simplification of of the real probabilities of,
+
+of seeing those words in a spam message. Right. So those conditional probabilities.
+
+So hey, why not make some other approximations okay.
+
+And then the last problem we had was dealing with really small probabilities.
+
+Because if we have, say, three words and the probability of each of those words is 0.1, that's still fine.
+
+We might get 0.001 and that's something we can deal with.
+
+But if you have many words and the probability for each of those words is 0.1, or the conditional probability for each of those is 0.1,
+
+and you start multiplying them, you may come up with really small probabilities that may be encoded in your computer as exactly zero.
+
+So we will have a problem there. Now this is where logs come to the rescue.
+
+Because conveniently the log of A times b is equal to the log of A plus the log of b.
+
+So that means that instead of thinking if we take the log of this guy over here,
+
+instead of thinking at as it of it as a multiplication, we can think of it as a sum.
+
+So in this case, because we had this, this, this prior over here as well, we have to, uh, and that's inside the log as well.
+
+So the log of the prior times, all those likelihoods multiplied by each other,
+
+is equal to the log of the prior, plus the sum of the log of all those likelihoods.
+
+Now if you start filling in those likelihoods and I do make a mistake over here, um,
+
+this it should say over here the log of 0.1 because we had taken logs over here.
+
+But that is not going to be a small number.
+
+So this solves a problem of uh, the, the, the result over here being a small number, but you might wonder, but hold on.
+
+You know, over here we can interpret this as a probability that the log of a probability is not a probability.
+
+However, what we can say for logs is that if x is greater than y, then the log of x is also greater than the log of y and y is that.
+
+That's because the log is a function like this. So how can we use this?
+
+Well, if you calculate both the specificity of your, um, message and your, um, calculating the let's call it the hemisphere of your message.
+
+You can say, well, if my spam entity is larger than my identity, then I'm going to determine that this is a spam message.
+
+And given this, um, equation over here or this identity,
+
+I should say we can then also say that the log that if the log of the specificity is bigger than the log of the MSE,
+
+then the specificity would have been larger than the hemisphere as well.
+
+So we can still use this equation over here also with logs.
+
+Okay. Now um, this is something that you might want to use in practice, but you do not need to do that in task two?
+
+Yeah. So this is not expected for this activity, but I thought it was useful to show you this.
+
+Okay. So that's what I wanted to say tonight.
+
+Um, well, of course, there were also the questions that you provide in the, in the forum.
+
+So Ari was asking, should we assume no punctuation and yes, indeed no providers.
+
+And it's not expected that you can deal with this. We're keeping it nice and simple.
+
+And then Sean was asking. Okay, so I'm getting those new emails and and Sean and I believe Horia also saw that, hey,
+
+the classifier doesn't work very well for those new emails, and I'll come to that as well.
+
+But Sean was wondering, when I add those new emails to my, uh, information, to my beliefs, which label should I use?
+
+Should I use the label that the classifier provided me, or should I provide the or should I?
+
+Yeah. Should I provide the label? Should I provide the, um, the the labour that was provided as part of the data set, because in the data set,
+
+the new emails were either indicated as ham or spam, and that should very much be the label.
+
+And that is for the good reason that if you were to use the classifier output, the classifier has misclassified these emails.
+
+And that was on purpose, by the way. So of course, these classifiers aren't going to always be correct.
+
+And how do you find this out? Well, you find it out because a spam email made it into your inbox.
+
+And then you open that email and you see that it's a spam message.
+
+And then you can often indicate if you have a spam filter that it was a spam message, and your spam filter will learn from that.
+
+So your spam filter and recognises okay are misclassified that based on the beliefs that I have,
+
+you are now providing the new information for your spam filter to update its beliefs.
+
+So it's important that you use the label that's provided. Otherwise your spam filter will not learn from the information.
+
+An already said classification result does not correspond with the provide label.
+
+And like I said. Yes, that is completely on purpose because like I just explained,
+
+this allows you to see how your spam filter will update its beliefs about the specificity of particular words,
+
+and then also the specificity of the total subjects that you're finding.
+
+Okay, some further questions. Johnson was wondering, am I going to gain or lose marks if I use a class for the implementation?
+
+In this case, you can use a class if you want to, but the answer to your question is neither.
+
+You won't get extra points, but you won't lose points either.
+
+I also asked, does accuracy measure as in the accuracy of the Naive Bayes filter?
+
+And the answer is no. However, what does matter is is how you implement the update and if you implement everything correctly,
+
+then you should see that your accuracy or your performance, whatever way you want to measure it, does increase.
+
+After you include the new emails in your data set.
+
+And what I want to reiterate over here is that I don't want you to just say, okay, I'm just going to add those old emails to the old raw information.
+
+So basically add them to the emails that were providers and then just basically use my code from scratch.
+
+What I would like you to do is use the database that you that you've built up and that you've also seen in
+
+this presentation or an example of of how you might do this or how you might how you could visualise this.
+
+Of course, you still need to encode it in some sort of a container in Python,
+
+but that's the information that you want to update with those new email messages.
+
+Okay. And then and that actually also answers Jamie's Email.
+
+Um. Oh, sorry. James. Question. I want to add new email to the database.
+
+So that's after having opened it. So you now know what the label is.
+
+So you know how or as what type of a message you should add it to the database.
+
+And you ask this question, which I, um, I have already answered, uh, or more or less answered when I answered the questions on the last slide.
+
+Uh, you said I'm a bit suspicious about the labelling of ham and spam is really correct.
+
+Um. Oh, sorry. Um. Oh, I'm. I refresh your question, and I don't think I did it in the clearest way.
+
+Um, yeah. No. So you asked is the labelling of the ham and spam messages as provided in the new emails?
+
+Correct? Yes. And it's the provided label that you should be using.
+
+And you also ask, uh, okay. You have your in.
+
+I think this is one of the new message with the capsule y,
+
+but it was already in our database as small way and either different and no, they shouldn't be different.
+
+But this is my boo boo because I said you don't have to be concerned about capitalisation.
+
+So if in your database you have treated your with a small Y and you're with a capital Y separately, then that is okay.
+
+But it wasn't our intention. Okay. So those were all the questions that I found in the, um, uh, in the forum.
+
+So now I'm going to scroll up, hopefully no further than the question from last time.
+
+So Michelle is asking for transponder height option.
+
+Can we assume the values of mean and standard deviation. Do we have to get it from a credible source so you can assume them.
+
+But I would say take something that is reasonably realistic just to make the um, example a little bit more intuitive.
+
+And then you're asking what manual manual calculations are needed. So indeed, for this particular option, the height option.
+
+There are no further, um,
+
+manual calculations from you expected because you can't they're they're just things that you need to choose for this particular, uh, distribution.
+
+But of course, I'm still expecting that as part of your code, you will, um,
+
+you will calculate the mean and the standard deviation, just like you would have needed to do for the other examples.
+
+And I think that answers your second question. How can we do it manually for ten K samples.
+
+You do this in your code. Then the other thing is asking is the benefit to using Laplace smoothing of more than one.
+
+Is this considered fine tuning the the Bayes classifier model so you can use other values?
+
+And I'm not sure if there's a real advantage.
+
+Generally what you will see is that as you are getting more evidence or in other words, as you are picking more fruits out of this basket.
+
+And the example that I provided over here, you will see that the result that the effect of the Laplace smoothing kind of disappears.
+
+So if you have very little data, it's probably more important to choose Laplace smoothing parameters that are realistic,
+
+so that also with real or sorry that that also with very little data,
+
+you can make um realistic approximations of the probabilities that you may expect.
+
+But in practice, if you have enough data, then it doesn't really matter.
+
+Um, Jamie is saying, I believe it was mentioned somewhere before that Bayes rule can be used to account for bias in data.
+
+If the probability is based on beliefs, can bias be introduced or reinforced if the belief itself is biased?
+
+Yeah. So if a belief is biased.
+
+So if your prior in general is biased yeah. Then if you have very little data then that can result in a biased um, posterior probability.
+
+That's absolutely true.
+
+But generally what you do when you're using Bayesian, a Bayesian approach is again, you are updating your beliefs as you see more data.
+
+Now, um, if data is biased, then that bias will not disappear from your beliefs, I would say.
+
+Now, your question goes well beyond what we're trying to do in this module.
+
+Jamie, maybe sit on this question until year two.
+
+Uh, if you're doing the machine, the modern machine learning stream, you're actually going to do probabilistic machine learning.
+
+So I think the lecture over there can probably give you a better answer to your question than I can here.
+
+Be honest, asking if you could recommend any additional resources. Question banks or textbooks with Psalms to help prepare for the exam.
+
+First, I find I need quite a bit of extra practice to fully understand to become confident with the maths,
+
+particularly when we approach your questions in different formats or at varying levels of difficulty.
+
+And Leon. We try not to do that, and that's for the reason that if we do that, then, um,
+
+students will find, um, that they will feel that we tell them to do all the extra resources.
+
+And we know we're already doing so much. So, um, I'm just going to I'm just going through the resources now.
+
+Now, I hope you've already found the extra,
+
+the optional resources that use the Graspable plugin where you can test some of these things if you haven't done that yet.
+
+Leon. That's why I would go, and I actually I don't know if you have.
+
+And that's where I would go in the first instance. Um, if you can be more specific about what you're looking for, I'm happy to do a quick look,
+
+but we don't want to put this in the site because then people feel the the obligation to do this.
+
+And we know that that results in too much study for many people. And I'm sure that the peers can also provide suggestions.
+
+Um, or is saying is the order of applying the new emails measure for demonstration of the model learning for the activity?
+
+No, the order doesn't matter.
+
+Um, and just saying is okay to consider the provision of both ham and spam when classifying an email as spam, for example,
+
+classified as spam if the spam probability is greater than threshold 0.5 and the Ham probability is less than 0.4, otherwise classified as spam Azam.
+
+Well, if you, uh, classify something as a ham or a spam message, it makes sense to have one threshold, right?
+
+Because, um, if it's not a ham spam, actually, if it's not a ham message, it's a spam message.
+
+So you would more or less expect these, these two, um, these two probabilities to sum up to one.
+
+Now, that may not always be true, uh, due to all the, um, the simplifications that we've made and actually something that I would need to check.
+
+So in that case, I guess you could have two different thresholds.
+
+And if you then use two different thresholds, um, you have to make sure that you always can determine whether the,
+
+the message is indeed ham or spam and that there are no,
+
+um, that you don't choose thresholds that would make you end up with a third class Where you can't make the decision.
+
+Right? So I would generally err on the side of, um, simplicity and just have one threshold.
+
+I think that certainly makes your life easier. But what you could do is if you want to use two thresholds, is just or sorry.
+
+If you want to use two the both the the probabilities both for spam and for ham.
+
+Just calculating both and see which one is the bigger one. Uh, later.
+
+Same for task two. Code required to allow your classifier classifier to learn from the email message contained in your emails.
+
+Does the classifier learn from all email message in your emails or only when it misclassified it?
+
+No. You can assume that you've seen all the messages, Lydia.
+
+And even if your classifier has correctly classified a new message,
+
+it can still learn from that message because it will still change its beliefs as to how
+
+likely it is to observe the words in the new email message in a spam or in a ham message.
+
+Then how to sanction to test on emails made of completely new words.
+
+The current threshold and applies returns as ham. Not sure we need to make any adjustments.
+
+So you write that the that, um, your, um, your classifications may be incorrect.
+
+You should test on all the, on all the new emails.
+
+But the rubric also says that you should test on an email or on a subjects with, um, words that are not in your data set.
+
+So that's some that's one to keep in mind.
+
+And I'm just checking that over here. I'm pretty sure that that is one of the, um.
+
+Yeah. So in your rubric you will see that it says that you should calculate the probability of spam found from.
+
+For an email that contains only words not previously seen.
+
+So that might be a good one to test, and just have a look at what happens then and see if you can reason about what is happening in that case.
+
+Um, Muhammad, do you want to come in there? Uh, yes.
+
+Can you hear me? Yeah. Can you hear? Fine. Yeah. So I did the test and it returned it as ham, even though I had classified the message as spam.
+
+So in that case, um, I'm just wondering, like, should I just have the model learn from it?
+
+And is that all we need to do, or do we need to make adjustments to our original assumptions or anything like that?
+
+Okay, so so you're saying your model returns it as ham, but you had determined that it was a spam?
+
+Is that what you said? Yes. Like, say I had three words, which was something like give me money.
+
+And because, um, all of them had the probability of something like one by six.
+
+So it was under the 0.5 threshold. Yeah. Once I multiplied it and applied the prior.
+
+Okay, so you said it was ham, but you say you determined that it was spam, but that was based on the label that I had provided, I assume.
+
+Uh, no. So it was like a completely three new word. So what?
+
+The scenario I was doing was a new email came, which is spam, but my model hadn't seen any of the words before.
+
+Ah, okay. It's a completely new message that you. Okay.
+
+Um. And. Sorry. What? And what is your question in that case?
+
+Uh, so in that case, the model was wrongly classifying it as Ham because for it, all of the words were new.
+
+So the probability of any of the word being a spam was like one by six or whatever.
+
+Um, so my question was in that case, is that okay to satisfy the rubric,
+
+or do we need to make adjustments to our model until it correctly classifies that as a spam message?
+
+No, no, no, you certainly don't have to keep on making modifications, but it it would be very useful.
+
+Uh, now, this is not an explicit requirement,
+
+but it would be very useful to throw that new message with words that you've never seen before through your spam filter,
+
+and see how it updates your beliefs. Yeah, that's not specifically asked for.
+
+So if you were to do this, I would say that would make you score very high.
+
+And I think it will give you nice insights in how a naive Bayes works.
+
+But indeed, if you're putting in an email with completely new words,
+
+then don't expect it to your naive classifier to do well because it has never seen those words.
+
+But of course, once you throw them through your spam filter, then something should change because then at least it knows something about those words.
+
+Yeah. Makes sense. Thank you. Okay. Um, going on with questions in the chat set up was ask for part two.
+
+Do you need to create a text file CC to save our database? No.
+
+You can just keep it in or you really shouldn't just keep it in your notebook as some sort of a container.
+
+So clearly you're saying you should just in the alpha value would be called hyperparameter tuning.
+
+A fine tuning would refer to tuning actual weights from data.
+
+Um, I would say so what you call fine tuning.
+
+I would call learning. So, um, but that's something that we won't have to worry about in this particular, uh, module.
+
+But yes, on the other hand, alpha the alpha value could in principle be a hyperparameter.
+
+Yeah. Michelle is asking for the height option.
+
+The whole six marks weight will be on the code. Um, so you're talking about the activity now, I assume.
+
+And yes, you. I think you have identified indeed something. That is what the answer is.
+
+No. You've identified something that is a weakness in the rubric.
+
+Michele. So basically you're saying, well, there isn't much to do for the task.
+
+One probability theory. So are you going to put all the six points or, or those three points into the Python implementation?
+
+Uh, no. And I'm just reading it myself. Um.
+
+Yeah, that is a weakness, I must admit.
+
+So if, if you if you choose the, um, the normal distribution, that we can't do much more than give you as three points for the, for the task.
+
+One. But in all fairness, task one is not that difficult.
+
+So I hope you're not all now going to submit the normal distribution for task one.
+
+But yes, you have, uh, you've identified a weakness, Michel, that I will need to solve for it next year.
+
+Actually, it's asking one question. Your and your. As in small and capital Y as same or different.
+
+Change the specificity. Yes. It would um.
+
+It would absolutely. Um. Um, but like I said, you didn't, uh, we didn't ask you to look at capital letters in this activity.
+
+So if you combine the two as one word in your information, in your beliefs, that's fine.
+
+If you have it as two different words, that's fine. And yes, it will change the specificity, but that is absolutely fine.
+
+As Sean is saying, uh, in response to Leon and I, and I think this is a really good use of AI.
+
+He said, put the slides into your favourite AI and ask it to make questions for you.
+
+And, um, that is indeed something that I would, um, welcome very much.
+
+I think that's an excellent way of using AI. And engineering saying, I think we're not supposed to upload slides.
+
+As per your policies. I'm absolutely happy for you to to do that with the slides that I'm providing here.
+
+Lydia said initial threshold duration is 0.5. Absolutely. It can.
+
+And that's that's a general trait of machine learning models that in general,
+
+they will give you they will spew out some sort of a probability of class membership.
+
+Yeah. Of in this case of your message being either spam or ham.
+
+And you can always choose that. So if you say, well,
+
+I want to be really conservative and I want to keep I want to only exclude messages when the model is really certain that it's a spam message,
+
+that you might set that threshold at 0.9. Yeah.
+
+So if the specificity is below 0.9, you still look at the message because you don't want to lose any messages.
+
+And that is a choice that you can make. Um, it's also a principle I hyperparameter that you can optimise.
+
+But again, hyperparameter is not part of this module. That's for next semester.
+
+Hipster is asking what sort of maths will be in the exam. Um, it will be very much what we what you have done in this activity.
+
+So look at what you've done as part of the assignment. Look what I have covered in the Q&A sessions.
+
+And of course, also look at the other resources that we are providing.
+
+And Sean, I think, uh, the panic is over again because I've said what you can't do can't do this.
+
+Because I can do experiments of like ten samples, mainly just for the sake of applying the mean and the calculations.
+
+Or do I need to change to the dice option? You don't need to change. It's a weakness in our rubric and we can't penalise that for you.
+
+So if you have chosen the, um, the, um, The normal distribution, then I don't think there's an awful lot much else for you to do.
+
+And I'm just going to the description now, the task description, just to make sure that I'm now not saying something that is not true.
+
+And I don't think I'm saying something that is not true. However, do note that the that we're asking for manual calculations also for task two.
+
+So don't forget that. And actually let me check the rubric.
+
+Maybe I was misinterpreting the rubric. Apologies may have to roll back, but would be a good rolling back because maybe this was on purpose.
+
+Let me check. Yes.
+
+No, I'm not going to roll back. I'm going to leave it as is. Okay.
+
+Um, not to cause any confusion.
+
+And then Shadab was asking why double check of the classifier has to update after every instance of message that has been submitted to it.
+
+Why should I? That shouldn't really matter, because if you use the right approach,
+
+then you can either do it after seeing the two extra messages or after seeing, uh, each of the two new messages in your new emails.
+
+Uh, it doesn't matter. Um, and but I would suggest that your, the machinery that you're going to create.
+
+So the approach that you're going to use allows you to do both. And should you want to go in there.
+
+Uh, yeah. Uh, there was the, there's the, there's a, there's a dictionary said that says new emails.
+
+Sorry, you're breaking up for me. Shut up. I could hear you at the start, and then not anymore.
+
+Can you repeat your question, please? Yeah. Hi. So I based on the discussion now, I was I was a bit confused, like, uh, there's two instances.
+
+Sorry. You should have. You're breaking up again. I could hear there are two instances, and then you were gone for me.
+
+If that's not this case for all this, please do let me know. Yeah, it is, it is.
+
+I can't hear you. Sorry. Hello?
+
+Yeah. I can't hear him either. Okay. Should I say, if you want to send me the question by, um.
+
+By email, if you don't mind. Okay.
+
+Yeah. And indeed, should I. I think there's an issue with the connection. Uh.
+
+So it starts asking what's the conclusion for Rubicon? So the conclusion is that if you are using the normal distribution of as your example task one,
+
+then we can't but but give you, um, those points based on the rubric.
+
+And I was thinking of a solution, but I don't want to make things more strict than they were during the activity.
+
+So we're going to stick with this.
+
+So if you chose the normal distribution then we can't but give you three points for that particular part of the task.
+
+And I will instruct the, um, the moderators that that is the case.
+
+But I do hope that that is not going to discourage people from choosing one of the other options, because they're really not that difficult.
+
+And in any case, make sure that you understand them. Angelia sanctuary contestant has two coaches.
+
+Promise threshold of 0.5.
+
+Achieved 100% accuracy while increasing 2.7 reduced to accuracy of of 275% I assume, resulting in one false negative where spam was classified as ham.
+
+Is this kind of accuracy accepted for this task?
+
+Like I said, the accuracy is not important, so I'm not asking you to tweak the threshold so that you get the, um, so that you get a better result.
+
+That is not important. I see that Michelle has a question.
+
+Michelle, please come in there. Yes. Yeah. Sorry, I still I'm still confused.
+
+Sorry. Uh, do we do we have to put, like, a thin sample, for example, as a practice for the for the mean and the,
+
+uh, the standard deviation or the whole six marks will be on the on the code.
+
+No. So I've made a mistake and I can't change the rubric now to to to cover up my mistake basically.
+
+Michelle. So if you do the normal distribution for task one, we can't.
+
+Well look there's still the experiment right. So your experiment needs to make sense.
+
+But we can't deduct points because you don't you can't do calculations if you chose normal distribution.
+
+Right. So the absence of calculations for the normal distribution cannot result in a deduction of points.
+
+Yeah. So you do not have to make up, um calculations because you can't really make up calculations for the normal distribution.
+
+You just choose your mean and your standard deviation or your variance. Right.
+
+So we can't ask you to do calculations there. So my apologies.
+
+Um, I'm surprised that this this hasn't come up in previous years.
+
+But I do need to change this because this is. This is confusing.
+
+So what about the other three marks for the. You look at this.
+
+You will get those three marks, Michel. But but do look at the, um do look at the rest of the rubric, right.
+
+Because there is a little bit around things that are not the calculations.
+
+You know, it's the experiment itself. Yeah. So but just look at the rubric.
+
+But as far as the calculations are, if you choose the normal distribution, we cannot deduct points for you not having calculations.
+
+Yeah. So that's all I can say. Okay.
+
+So one uh one other follow up question. You mentioned that for task two there, there's some manual calculations required.
+
+That's correct. Yes. Okay. Um, because in the rubric I, I didn't find I didn't find this so many calculations for for which exactly like, um, the.
+
+Uh, so I'm just reading it myself to see where we're asking for those.
+
+Of course, you don't have to remember. I'm just in the post.
+
+Michelle, it says for task two, calculation of the specificity of one of the messages in the new emails.
+
+Yeah. So those are the manual calculations that you need to provide.
+
+Okay. Okay. Yes. Thank you, thank you. Okay.
+
+Perfect. Now I have a quick look at the chat to see if there are any other questions.
+
+And I see that. I see that there are hands up. Um, so I'll take one last question.
+
+Lydia. Uh, so what is the benefit of, um, making the classifier learn if it's actually classified it correctly?
+
+Like. Well, it will it.
+
+What if it's just increasing the vocabulary, right. Well, it's.
+
+Yes. So if there are new words in the subject, it increases the vocabulary.
+
+That is good. If there are no new words in it, then it will.
+
+It will increase the beliefs of your model that those words that were already in the vocabulary belong to that particular class,
+
+whether it's ham or spam, right? So it's still useful because what?
+
+Imagine that you're getting a new message where you have some spammy words and some hemi words in the, um, in the subject.
+
+Then hopefully by the by the new, by you having stronger beliefs or your model having stronger beliefs that the spammy
+
+words were spammy and the hemi words were hemi in either of those particular situations.
+
+You will still do well on those types of subjects. Yeah.
+
+So it's basically it's just it's updating your beliefs about whether those words indicate whether the message is ham or spam based on new evidence.
+
+Mm. Yeah. Thanks. Yeah, that makes sense. Okay. Excellent.
+
+Right. Okay. We should leave it at that. We've already gone a quarter of an hour over, so I will stop the recording.
+
+But not after. Wishing you a lovely evening. And just once more.
+
+The reminder. The last or. Yeah, the last, um, lunch support session will be this Thursday lunchtime.
+
+And not this Friday lunchtime. Okay. Take care all. Bye bye.
+
