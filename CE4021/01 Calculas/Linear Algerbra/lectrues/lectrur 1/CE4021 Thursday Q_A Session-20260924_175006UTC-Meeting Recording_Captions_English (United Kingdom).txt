@@ -1,0 +1,1171 @@
+[Auto-generated transcript. Edits may have been applied for clarity.]
+Good evening everyone. Welcome to week three of 401.
+
+What I would like to do tonight is give a little bit of feedback on the activity and exam and do a little bit of housekeeping,
+
+and then I want to look at the activity to purpose and also start looking at those matrix operations.
+
+I look at them from two different perspectives.
+
+Kind of the the the old way of looking at them as you would have done probably in your own linear algebra courses in previous educations,
+
+but also the way Trent is, is looking at them in the in the videos.
+
+And then of course, as always, provide clarifications and answer your questions.
+
+So first a little bit of housekeeping. I saw that in the rubric and it was incorrect for the last rubric as well.
+
+There was a mistake there.
+
+Um, the debate over here about peer input had found its way into this part of the of the rubric around reflection on coach and insights.
+
+So that's been removed and replaced with what it should be. Reflection lacks critical analysis of approach used.
+
+So that would give you half a point. So just as a clarification there a little bit of feedback on the activity.
+
+So we haven't completed the corrections for all um but the ones that I have corrected myself, they looked very good.
+
+Some really good um work there. However I would say follow the Instructions closely.
+
+For example, in task one it says create two functions,
+
+and in task two you only have to create one more function on top of the the the example function that was already there.
+
+And some people provide 5 or 6 functions. Really, if we ask for two functions, or if we ask for one function in task two, that's all we are expecting.
+
+We're not going to correct all 5 or 6 functions.
+
+We're not going to figure out which one is the best one. So we're just going to pick one and create you on that.
+
+And then also some people were passing the code.
+
+So they were um, allowing you to enter a human readable polynomial and then passing that into some sort of a computer readable code.
+
+We had specifically said in the Q&A of week one not to do this.
+
+So I wonder, why do people still do this? Yeah. So please make sure that you read the instructions.
+
+And also that of course you you go over the slides where I provide these types of clarifications, but overall really good work.
+
+Then the exam again results were good on average.
+
+Um, not many people, but some people didn't hand anything up in the coach.
+
+And then I can't give you marks for that. So please always hand up something in the code question, even if it's only a partial solution.
+
+Results should be available tomorrow and you can find them if you go into Bright space under my class and then grades.
+
+So that's where you'll find the grades.
+
+If you want to see what you got right and what you got wrong, and for some questions you may find some explanations there.
+
+Under tools you should find the quizzes tool and if you go in there you should then find the results.
+
+There should be a clickable link for each one and you'll see what things look like.
+
+There was evidence of generative AI use and this is a specifically not allowed in this particular module.
+
+This may sound strange for a course and a module.
+
+That's of course about AI.
+
+However, if you are using generative AI, for example, to create a bit of code, whether that's for the activity or for the quiz or a reflection,
+
+you're robbing yourself of the chance to really reflect on this, to really learn.
+
+And of course, you're not allowing us to grade you.
+
+Instead, we have to grade the generative AI model, which we know can provide flawless code.
+
+Now we can't stop you from doing it. However, I will be inviting some students for our exams.
+
+This can either be because you were randomly selected, or it can be because we have suspicions that you leaned a little bit too much on generative AI.
+
+And of course, that's what we'll then try to tease out in that oral exam.
+
+And you will receive an email about that if you are invited for that and you'll receive that email sometime soon.
+
+Okay, over to id252. So what is the purpose? Well, you'll soon see that in machine learning, linear algebra is really everywhere.
+
+It can be the input to machine learning algorithms because, you know, matrices are part of linear algebra,
+
+and you'll be inputting data as matrices all the time when you start doing data preprocessing.
+
+So this is before you even start your machine learning pipeline. But you just want to clean up your data.
+
+You want to get rid of of of of missing values.
+
+Maybe you want to do some transformations on the data, and you'll see all about that later on in your programs.
+
+You're using linear algebra. The machine learning itself of course, is a big linear algebra machine.
+
+And in this activity you're actually going to program your first, your very first,
+
+at least for most people, your very first machine learning algorithm from scratch.
+
+Now, once you start interpreting results, you'll often use linear algebra again.
+
+And then in this activity you will review a number of the operations that you will
+
+see time and time again when you start looking at what algorithms really do.
+
+So we're going to review these operations. You should be familiar with all the operations that we list also in the activity.
+
+But you're not you don't need to use all of those for um, the activity and more on that later on.
+
+Now with the videos, you're getting some really insightful interpretations of what these matrix operations mean.
+
+And I'll show you that for a matrix multiplication tonight as well.
+
+And that's really useful to keep in mind. And you're already see an example of that when we start talking about principal components analysis.
+
+Of course you get the the opportunity to further practice your Python skills.
+
+And like I already mentioned, you'll see how linear algebra is used in linear regression.
+
+So linear regression is still a very useful, um, algorithm.
+
+It's very simple, of course, much simpler than a deep neural network, but it can still be very useful.
+
+And the other one.
+
+PCA, or Principal Components analysis, is a really useful algorithm for pre-processing, generally used for pre-processing, but still very often used.
+
+Okay, so if we, um, think of the the importance of linear algebra, how can we think about this?
+
+Well, linear algebra is really used everywhere in machine learning.
+
+So if you think of or the way you can compare it to kind of something that you're maybe more familiar with is binary code,
+
+as in the code that you are the languages that you use to, um, to create computer programs, just like Python now generally works with zeros and ones.
+
+So it's binary code, right? In that sense, you can think of linear algebra as the language of machine learning.
+
+So once you start creating algorithms as you're already doing in this activity,
+
+you'll see that it's all about implementing linear algebra operations and using those in your algorithm.
+
+Now, just to give you two examples, and this first example is actually something that we're really already looking at in this activity.
+
+So if you want to find a squared error of n samples right now this is not something that we have covered.
+
+But you may have seen it in the past. Then you get something like this.
+
+So this is the error E of of sample I we're squaring it.
+
+Then we're summing it and we're dividing by n. So that gives us an average of the squared error.
+
+Now another example. And again we haven't seen this yet.
+
+But you will see later on in your program definitely if you're on the um the certain AI and going on to the maths and AI next semester,
+
+we'll be talking about neural networks. And in the neural network you have these neurones.
+
+Now what did I do. They take a bunch of inputs, the axis, and they multiply them all by a certain weight, the W's and they.
+
+So that term, that multiplication of these two things. And we have a weight for each of the inputs x is that sum.
+
+And then again we are sorry. In this case we don't we don't divide by n.
+
+But again we can then use it further on in the network.
+
+Now I'm not going to say over here what this looks like in linear algebra.
+
+But if you think of this of these I's over here where we have nice as a long vector and long,
+
+and you do the same thing over here for the x I's again, a long vector of and long.
+
+Or actually I should really. And this also feeds into one of the questions.
+
+In this case I should really point down when I'm talking about the x. And then if you think of the W's as a really long vector,
+
+then you can already see how you can replace this sum over here and this sum over here as well with an linear algebra Expression,
+
+so have a look at that. If that is not immediately apparent. Okay so of course someone is unmuted.
+
+Can unmute yourself please. I have done it for you now.
+
+So. And of course you're also going to be able to practice your python further.
+
+So again you're going to look at loops. And you actually see that you probably are going to get loops inside loops.
+
+We're also going to look at classes. And this is important. We're not going to go really deep into object oriented programming.
+
+But you're going to see what a class looks like. And we hope that you'll be able to implement a class yourself.
+
+More on that later on.
+
+This is important because because once you start using machine learning tool boxes, you you'll see that everything is basically class.
+
+So then you instantiate an object of that class and then you use that in your machine learning pipeline.
+
+So really useful to have seen that at least once under the hood.
+
+As in what does a Python class look like? Of course you get the ability to think again.
+
+Okay, what data types am I going to use to represent vectors or to represent matrices?
+
+You're going to get introduced to NumPy, which is probably the most important toolbox module in Python for machine learning.
+
+Almost everything is based on the use of numpy, and for example,
+
+sklearn or scikit learn is one of the machine learning toolboxes that uses numpy extensively.
+
+And you're going to get introduced to that as well. And you'll see in the future that you'll use sklearn or scikit learn all the time,
+
+especially when you're talking about the simpler machine learning algorithms.
+
+Okay, a little bit about what our expectations are. So we would expect that you're able to perform matrix manipulations such as zooming, subtracting,
+
+and multiplying even though you may not need to use these in um, in the, the, the algorithms that you're going to implement.
+
+But we also expect that you understand the interpretation and especially of matrix multiplication.
+
+And we'll see in a moment.
+
+Now that we can think of this often as a rotation, you should understand what the span, the rank and the null space of a matrix are.
+
+You should be able to use numpy for these types of operations, but you in this particular are in task one.
+
+You will actually be implementing them yourself again from scratch in Python.
+
+Then in task two you'll be using the PCA algorithm from sklearn.
+
+So this is your first time using sklearn at least in this program in any case.
+
+And and this is really important and not often easy is understanding the documentation that's provided.
+
+Unfortunately documentation in Python or maybe in coach in general, is often quite cryptic.
+
+No one likes writing documentation. No one likes writing about how you use a particular toolbox.
+
+You know the fun is in writing the toolbox. So unfortunately, um, documentation is often hard to interpret.
+
+So it's really important to get going on that early.
+
+And like I said earlier on, it's important that you recognise classes in Python and that you understand how to use them.
+
+Finally, even though we are looking at linear regression in this particular activity,
+
+you do not need to understand the derivation of linear equation of the linear regression equation.
+
+Now, of course, that doesn't mean that I'm not going to show you. So here we go.
+
+So what we have over here is a very simplistic data set.
+
+This is actually quite lazy on my part. I actually created this.
+
+Um, actually I'll tell you in a moment how I created this, but we have a bunch of data points over here.
+
+Now, what you often want to do is you want to say, okay, um,
+
+I think that I can draw this line over here because with that line I can then say, sorry, oops, where's my x?
+
+Okay. Comes later. Sorry if I have a new M push of, say, 2.0, 2.2 over here.
+
+What do I expect the y the y over here to be.
+
+So if you look in the cloud, you go, okay, well, I don't have a point.
+
+At 2.2 I have points nearby. I have zero points far away.
+
+But I can see that there's this straight line.
+
+So I can probably approximate the value over there by taking a point on a straight line directly above 2.2 over here.
+
+So that's exactly what linear regression is.
+
+So really linear regression boils down to finding the line over the straight line that best describes all the data points that we have over here.
+
+Now how do we do this. Well first of all I'm popping off the description of this line so I can describe
+
+this line over here with this equation w transpose the t's for transpose times x,
+
+where x is my data. And if I write that out it's like this.
+
+So I have two w points which may surprise you. And then I have my data point x and I have a bias one.
+
+Now what these do over here is the W1 will act on the one.
+
+And that's so that's the bias. That bias allows me to lift up and down the the line.
+
+The w2 x on the x will allow me to change the steepness of this of the line over here.
+
+So like I said the x is this x over here on the horizontal axis.
+
+And just if you zoom out just to show you again what I just said over there.
+
+So I'm now zooming out until we can see the point of zero over here.
+
+So like I said earlier on, the W1 had something to do with the I called it the bias.
+
+It's also called the intercept. And then it's the intercept of the x with the y axis where that where that happens.
+
+Sorry of the the line with the y axis where that happens. And in this case you can see it's slightly negative.
+
+I have plus 200 over here I have zero. So the W1 over here is maybe -120 or something like that or -100 whatever.
+
+This point is over here. And then the W2 like I said, has to do with the slope.
+
+So for each unit of X going up I'll go up with a with a unit W2 okay.
+
+So and then I saw that this animation came earlier on.
+
+So if I have a new X over here and I now found my w1 and W2, then I can say okay, for this new data point x, I have a data point.
+
+It's over here. But you know, I don't have much confidence because I only have one data point.
+
+So where do I expect the output y to lie?
+
+well, according to these lines. And that's basically filling this equation over here.
+
+So we multiply w by one and w2 by the x equals two over here.
+
+And that will give us a y that lies directly on top of the line.
+
+Okay. So this is how we use linear regression. We haven't said yet how we want to find these w1 and w2 which basically describe this line over here.
+
+Now the way we do that is we say okay hold on. We recognise that we have a class of data points over here.
+
+Some lie really close to the line, some lie further away.
+
+And what we're trying to do is we just say, well, we think all of these data points are equally important.
+
+So what we try to do is we try to find a line in such a way that the error that we make with each of these data points.
+
+So this is one, um, if we square that and there we go.
+
+That was that one. And we so much for all of the data points over here.
+
+So we do the same thing for all of the data points. So that's that's basically what I say over here.
+
+For one data point I say okay, this is the value that I'm expecting from the line.
+
+So if I choose particular axis sorry. If I choose a particular weights and I have a particular x on input,
+
+then this is the value that I expect based on the fact that this is basically the recipe for my line, I then subtract the actual value.
+
+So what I see over here is basically my red arrow over here for one point.
+
+I'm going to do this for all of them now, but before I do that I square them.
+
+And now I'm going to do it for all of them.
+
+So that basically means that I that I just sum over all my data points where I should have said, um, because I'm using a subscript n over here,
+
+an equals one to capital n, and then I divide by n, because I want to make sure that this error is not a function of the number of data points.
+
+So you don't want to let the error grow by, say, a factor of two just because you have twice the number of data points.
+
+So by normalising by the number of data points, I prevent that. So this is now my error.
+
+And it's an error function as a function of w because it's the w that I can change.
+
+That's the two weights over here that I can change in such a way that I minimise this error over here.
+
+That's really what I'm doing and what I've done that is said, okay, I appreciate that there's an error for each of the data points,
+
+but if I square each of those errors, then on average, I've now found the line that gives me the smallest error overall.
+
+So how do we do this? Well, for this we use the least squares estimate.
+
+And what is the least squares estimate. For this first I'm going to show you this equation over here with slightly differently.
+
+Now I've written it as a linear algebra equation because over here we still have this sum over here right.
+
+Even though over here was a little bit sneaky, this is already linear algebra over here,
+
+but now I have completely rewritten this as a linear algebra equation.
+
+And now we're going to think back of what we did in the previous activity.
+
+Because if I want to minimise this guy over here, that minimum will happen somewhere where my derivative equals zero.
+
+So I now need to figure out what the derivative is of this guy.
+
+And there we go. Okay. Well actually that's not so bad. Okay. We're now dealing with vectors.
+
+But if we forget that for a moment we see okay this is a function in w.
+
+So w is our variable over here. All the other bits are constants right.
+
+Because they're given. So what do we see. Okay. We see that we have kind of a term with my w but that's also squared.
+
+And we know okay what we need to do then is drop the the the power by one.
+
+But the power ends up in front. And then we need to do something with the derivative over here.
+
+So let's see what that looks like. Exactly what we expect. So this is the term that we have over here.
+
+The two, like I said, has ended up over here. The end is still over there.
+
+Nothing has happened. The derivative of this term over here is just x.
+
+Yeah. We're differentiating this term over here towards W.
+
+And we get an x over here. And then the transpose is over here are really just to make the linear algebra work over here.
+
+Okay. So what we have now is a function that we want it to be equal to zero because
+
+we said okay a maximum or a minimum happens where my derivative becomes zero.
+
+And that's why we set it to zero. And now what we need to do is solve this equation.
+
+So we know again it's the W's that we're that we're after.
+
+So we need to solve this equation for w. And if we do that it looks like this.
+
+Now this is a little bit more involved if you want to solve this.
+
+Um, and we're not going to go in detail. This is something for the, um, for a module on the, on the masters.
+
+But this equation is really important because this is the equation.
+
+As you can see over here, this is the equation that tells you what weights will minimise this error function.
+
+Over here those weights are defined defined by taking my data and basically multiplying it by itself.
+
+So that's you know I do that with a transpose. I then need to take an inverse.
+
+Yeah. And what I also need to do is I need to multiply my data by the outputs.
+
+So these are the inputs and these are the outputs I multiply that. And then this guy over here is multiplied by this guy okay.
+
+So there we go. That's the I'm just repeating this equation over here because it's a really important equation that you will see back again.
+
+But certainly this activity because this is exactly the equation that you are going to implement in task one.
+
+So task one your first machine learning model.
+
+So this again is the same equation.
+
+And when you're finding the W's that minimise the error that we saw in the last slide, we call that fitting the model.
+
+Now there's something very strange going on over here.
+
+And maybe you're already wondering because in many cases we're actually in most cases in machine learning, we will see that finding those weights,
+
+finding the parameters of your model is an iterative process where you try a new value and you see how that works.
+
+And if you come get and then you try something else and you see is that better?
+
+Okay. If it's better, I'll stick with this. And then you try something else again.
+
+And and how you choose that something else again is something for the next module.
+
+But in this case it's a one step solution because you have the data, you have your labels for the data, you have the outputs.
+
+So these are all known quantities. So you can calculate this in one go.
+
+And you don't have to iterate to find the right weights. In that sense, this implementation of linear regression is really an exception to the rule.
+
+Now there are different ways to implement linear regression.
+
+And some of those do use iterative processes. And the reason is that this is not always a stable approach.
+
+It depends a little bit on the type of data that you're dealing with, but it's still used now and then.
+
+Now once you have found your weights w then you need to do one more thing to find your output.
+
+So if you have a new data point X and you should really say x p over here,
+
+if you want to know what output y you would expect, you just multiply it by w or really w by x.
+
+Okay. So we see over here that there is a transpose.
+
+So that's a matrix operation. We see that there's a multiplication of two matrices.
+
+We see that there's an inverse and that's it, because then we have a transpose again and we have multiplications again.
+
+So we have a matrix product. We have the inverse and we have a matrix transpose.
+
+So these are the ones that you need to implement in the first task.
+
+Now if you can you should encapsulate all of this in a class.
+
+The reason for this is that the class is the logical representation for a machine learning model.
+
+And you're going to see this over and over again. Normally you'll see that those models have a fit function which basically says are.
+
+What means is you give it the data and it figures out the parameters, in this case the weights.
+
+It figures out the parameters of the model. Then it stores those values for you.
+
+And there's also a predict function to make predictions on new data points.
+
+And what you will see in for example scikit learn is that there is a get firearms message in these classes that gives you access to the weights,
+
+in this case to the parameters that you're training.
+
+This is not a requirement for this particular activity, but it's nice to know that you can often get access to those parameters.
+
+Now I'll repeat this later on again.
+
+But what we propose, or actually what we ask you to do is for this first week, do not start with the class, just start with functions.
+
+The reason for this is I know that there are some crack coders in the class,
+
+but there are also people who are very new to coding, and to do a class immediately is really daunting.
+
+So what we suggest is that you work on the functions first, so just do this on a functional basis.
+
+Once you have that working, make sure that you stick that up on GitLab.
+
+And at that stage you can continue with the activity and start implementing the class,
+
+and then you can replace everything that you had done before and hand up the class.
+
+Of course, once it's working. But if for some reason you do not get working, you can always go back to what you had in GitLab and submit that instead.
+
+Yeah. So this is really just making sure that you're not doing too much in one go.
+
+And we would like everyone to do that if you don't mind. Okay.
+
+A few quick tips for task one. So you'll find this type of a function where I'm using numpy, often abbreviated as NP.
+
+So it's imported as NP. And then inside that there is a class.
+
+And within that I have a method called. So that's the inverse. And I'm not just taking the inverse of a matrix.
+
+So no no no I'm doing it all in one go. Yeah. So and this sound or this looks quite, um, daunting probably.
+
+I have an oops I have an X. Oh, that's all going way too fast.
+
+I have an X over here. The transpose. That's the T. Then I do a dot product.
+
+So that's basically that's multiplying these two guys over here. I'm doing another dot product over here.
+
+And then a dot product over here of Y with this guy over here with the dot product of this.
+
+I could also have written this like so. And it's absolutely fine if you do it this way.
+
+Yeah. So what I've done now is I've really unpacked this one liner over here, this really dense line of code.
+
+And just to show you where it comes from. So I have my X transpose.
+
+So that's my first line over here. Then I do a multiplication of the two matrices.
+
+So that's my second line over here. And on the lines over here. Then I am doing the inverse.
+
+As you can see over here.
+
+Then I am doing a transpose of sorry I'm doing a matrix multiplication of the inverse with the transposed matrix, I had already transposed it.
+
+So why do it again? And finally, I'm doing another matrix multiplication of that whole thing that I've created now so far.
+
+With why? Over here? Okay, so that is task one.
+
+Then for task two you're going to do your second machine learning model.
+
+Like I said that's PCA. So you're going to see PCA in action.
+
+Now you are going to see it on a really simple example.
+
+And I will be explaining this in more detail next week.
+
+But normally what you do with PCA is if you have a massive amount of um, variables features in your data set,
+
+but you have a suspicion that perhaps the real signal, the real pattern in the data, is in a subset of these, um, features.
+
+Then you can try to get rid of the ones that are no use to you now.
+
+PCA won't quite do that for you,
+
+but what PCA will allow you to do is transform your data into a new space where you're not thinking in terms of your features anymore,
+
+but in terms of linear combinations of all your features. And these are called the principal components.
+
+Now you can do a transformation if you have 100 features, say,
+
+and you can do a transformation, the PCA transformation and still have 100 new features.
+
+But you can then also start reducing the number of features that you're using in this new space.
+
+And that's what PCA allows you to do. So it allows you to think of new features and a smaller number of those new features.
+
+And that is often very useful for a machine learning algorithm,
+
+because machine learning algorithms can get confused if you give it features that have nothing to do with what you're looking for.
+
+So that's really what PCA does for you. Again, you don't have to fully understand what PCA does.
+
+Like I said, next week I'll give you a little bit more of a visual understanding of what PCA does.
+
+For now, it's really about understanding how do you implement PCA with normal matrix operations?
+
+Yeah. So it's an opportunity to explore matrix transformations.
+
+And like I said, an opportunity to explore a new learning algorithm and in this case an unsupervised algorithm.
+
+What do I mean by unsupervised. On in task one we saw that we had an X.
+
+So A features basically and we had an output y.
+
+Um and we can then learn by comparing an X and throwing that through our algorithm and then seeing okay what value do we get at the output.
+
+And then we compare that with the real y the real output. And then we have an error like I showed in the previous few slides.
+
+And then based on that error we start updating. We call that supervised because we have the output.
+
+The output label or the target? Two different names for it to supervise our learning.
+
+Now and then you don't have these types of output labels. And that's where you do unsupervised learning.
+
+So PCA is an example of unsupervised learning for PCA.
+
+You do not need to do posts or responses, but of course you are free to use the forum to discuss your ideas, your questions, or your solutions.
+
+Okay, so um, now after a sip of water. I want to have a quick look at matrix operations.
+
+And the first thing I'm going to do is show you matrix multiplication.
+
+The way you would have probably seen it in your undergraduate programs.
+
+So of course, um, if we look at solving two matrices, it's pretty straightforward.
+
+So here we see the two matrices. And over here we see the sum. and what we see is that the elements are just summed.
+
+So I take oops, that was my intention, even though some of you might like to zooming in.
+
+Um, so I take my first element A11, I take my first element b1 one, and I just sum them, and I do that for all of them.
+
+Same thing if I'm subtracting. So no real news there.
+
+It really comes when we're talking about multiplying matrices where it gets a little bit more difficult now.
+
+And I always think it's useful now to think in terms of arrows and directions.
+
+So if you want to unpack what you can of course learn these equations over here.
+
+But I definitely would not recommend that you do that. But if you think of those arrows, the way I always think of it is it's Rho times column.
+
+So this is our first matrix. So the matrix on the left.
+
+And then we have a matrix on the right.
+
+If we multiply them then on the left matrix we're talking about the rows in the right matrix we're talking about the columns.
+
+So what's going to happen now is if I want to find the first element over here, I'm taking the row.
+
+Um, and this is, this is in the first row. So I'm taking the first row of my left matrix.
+
+It's in the first column of the output matrix. So I'm taking the first column of my right matrix.
+
+So there we go.
+
+So this element over here let's put a box over it is determined by the first row of the first matrix first column of the second matrix.
+
+And this way you just continue with the others. So I normally just do the the I stick with my first row.
+
+So I now move to the second column. So that means that in the output I'm still in the first row but in the second column.
+
+So I've done this one over here. Now I've done everything with the first row.
+
+So I move to the second row again I move to the first column. So I'm now getting my, um, my element over here.
+
+And then the last one is with the second column, and I got my last, um, Element over here.
+
+And the one thing that I haven't said explicitly, how do I find each of these elements?
+
+Well, it's just so if I take this element over here as an example.
+
+So this is in the output. It's the second row first column.
+
+So second row first column I multiply the first element of each and I multiply the second element of each.
+
+And that of course goes on and on. So if you have three four, five you multiply the third element of each.
+
+And then the fourth element of each, and you just sum all of them.
+
+So I get a2 one b1 one first element, first element a to two, b to two second element and second element of the row and of the column.
+
+So this is how you would have seen matrix multiplication in your undergrad.
+
+Now, um, Trent, I believe his name is right from, um, three brown, one blue, or is it three blue?
+
+One brown? I always mix those up. But anyways, you know what I mean. Has really nice, um, visualisations of what these matrix manipulations mean.
+
+Now, I'm not suggesting that you should always use these to solve these types of equations, but now and then they can actually be very revealing.
+
+So in this case, if we have these two matrices and we want to start multiplying them, of course we could do what we've done on the last slide.
+
+And it's not that difficult. You'll work this out pretty quickly. And we'll do that in a moment.
+
+But what if you don't want to do that. Let's have a look at this first column vector over here.
+
+So now we think of this matrix as consisting of two column vectors.
+
+Now when we think of matrices we have to think of spaces.
+
+And normally in that space we think of x point to the right and y pointing up like this.
+
+And I've pushed this matrix over here.
+
+This is the unit or the identity matrix over here.
+
+This x over here is this unit vector over here our basis factor.
+
+And the why of here is this basis vector over here.
+
+So what I'm saying is the x in this case is one step in the x direction and zero steps in the y direction.
+
+So it's pointing in this direction. So the horizontal direction is defined as my x the vertical as my y.
+
+Now in this space I can draw this column vector over here.
+
+So what do I have to do. I now think of this as my x and this is my y.
+
+So one one means one step in the x direction one step in the y direction.
+
+So this is where I end up. This is my fracture one one okay.
+
+Now I'm going to have a look at this matrix over here. Because if I'm multiplying this matrix by this matrix so this matrix on the left,
+
+that means that this guy over here is going to determine the transformation that will happen to this matrix over here to the matrix on the right.
+
+So what you could do now is you could have a look at okay what kind of a Transformation is this.
+
+And very often they're actually easily recognisable. Because remember over here, I thought of this as my vector in the x direction.
+
+This is my factor in the y direction over here. I can think of the same thing.
+
+This is my new x and this is my new y.
+
+So what I see is that my new x has zero steps in the x direction and one step in the y direction.
+
+And my new y has minus one step in the x direction and zero zero steps in the y direction.
+
+So that looks like this. Right? Going back over it again, my new x has zero steps in the x direction.
+
+So I start over here zero steps in the x. So stay over here.
+
+And then one step in the y direction. So I end up over here.
+
+And I've made this vector slightly smaller just to show that they're lying on top of each other.
+
+But it's actually as long as the Y was the new y.
+
+Like I said, minus one step in the x. Oops, my Xavier minus one step over here and zero steps in the old Y direction.
+
+So my new y will end up over here. Now, what I've done over here is actually a little bit unfortunate.
+
+I hope that everyone can see the difference between the two colours over here,
+
+because I've used the same label y over here, but now in blue to indicate that it's a different Y.
+
+Often you would actually indicate with either superscript or subscript that this is not the same way, that it's that it's a different way.
+
+Okay. But now I can say okay. So if I don't look at the full multiplication over, I just look at first this, this, this first column vector over here.
+
+So I've written that down over here. So what is the result over here.
+
+Well for that I can plot my old vector and now I can see okay, what did I need to do to go from my old vectors x and y to my new vectors x and y?
+
+Well, all I need to do is rotate over 90 degrees because my x will go up and my Y will move over here.
+
+So if you want to know where this vector one one lands after being transformed by this guy over here, you do the exact same thing.
+
+You rotate that vector over 90 degrees, in this case counterclockwise.
+
+So it will end up over here. And then you can immediately read off what the values are.
+
+So you're going minus one step in the x direction and one step in the y direction.
+
+So there we go. Minus one one. Okay so I've now figured out from my first column vector what where it would land.
+
+And now as an exercise for yourself you could determine where the second column vector lands.
+
+So again it's a matter of plotting it in this space. And if you do this for yourself, I would suggest that you use, um, a grid paper, paper with,
+
+with grid lines on it so that you can do or use a ruler to make sure that you get your values two and three correctly,
+
+and then you can see where things are going to land. Once you do a 90 degree turn counterclockwise.
+
+Okay. So that was really quickly, um, matrix multiplication as a transformation.
+
+And we'll see a little bit more about that next week. Now I would like to go to the questions that you left for me in the forum.
+
+Not as many as in the previous week's Jonathan Ory were both wondering about numpy.
+
+It is important and that's correct. And and really what you were asking me, I've paraphrased over here, but you asked me how can we use it?
+
+Well, you can use numpy arrays or you can use normal lists.
+
+So there's no problem with you representing your matrices and your vectors as numpy arrays if you want to.
+
+However, you cannot use numpy to implement your operations all the matrix operations,
+
+so all the functions in the first instance need to be in pure Python, so using for loops, etc. then Muhammad asks should we create the class or not?
+
+And I hope that I have now clarified that in the previous slides.
+
+So yes, absolutely. You should ideally hand up a class to us at the end.
+
+But because it's daunting for new coders, we ask you to start with only functions.
+
+And I think also for the the seasoned, seasoned coders over here, it really isn't a big deal to do that,
+
+because once you have your functions, it's really straightforward to move those into a class.
+
+But certainly for those who are new to this, it will really make that, that, that step that, that that conceptual step a lot easier.
+
+And then these last should be pushed task one to GitLab.
+
+And probably because I said don't push or you don't have to push task two or you shouldn't push task two.
+
+And yes, absolutely push task one to GitLab and feel free to discuss and then which functions to implement.
+
+And some other people ask the same question. You only need to implement those functions that you need to implement your linear regression algorithm.
+
+Okay, then Angelina had a kind of a recipe.
+
+So you had worked at a recipe.
+
+So you said, well, in week three I'm going to create the function formation manipulation required for a given linear regression.
+
+Exactly. So that's this over here. Then after it I'm going to expand the implementations for automated operations.
+
+Then I'm going to do exceptions exception handling I'm going to do testing manual calculation I'm going to push to GitLab.
+
+And then in week four I'm going to encapsulate everything into a class.
+
+Then I'm going to do a testing of the final, um implementation.
+
+And compared to numpy, we don't explicitly ask as well.
+
+Actually, we don't explicitly answer it, I believe. But of course you have that reference there, so I would certainly suggest that you do it.
+
+And maybe I'm speaking out of school here. So I'm just quickly checking if indeed I need to correct myself.
+
+So just quickly running to the task. Um. So we don't explicitly say that you have to compare it, but I certainly wish because of course,
+
+it gives you more, um, um, more confidence that your implementation is correct.
+
+Now, you also said over here that you were going to add those, um, the operations that were not required.
+
+So I have good news for you, the 0.2.
+
+So expanding your implementation with the measures operations that were not used to linear linear regression is not necessary.
+
+And the same holds for the class.
+
+So really all you need to do is implement the functions that we that you need for linear regression and you can leave it at that.
+
+Okay. Lydia also had a few questions. So you asked should we represent factors as rho factors or as calling factors?
+
+This is slightly paraphrased, but I wanted to shorten your question a little bit.
+
+And unfortunately and I kind of glanced over it really quickly.
+
+The answer is it depends. And what what is really important over here is in the end, you need to make the linear algebra work for you.
+
+Now, if you have started, you will already have noticed that you can't just multiply a row vector by another row vector that does.
+
+Actually, you can, but it's often not what you want to do.
+
+So depending on what you want to do, you may have to multiply a row vector by a column vector,
+
+just like you saw for our example of matrix multiplication.
+
+So that's then. And for example, if you're going to multiply a weight by a data point in that order,
+
+then that suggests that the weight has a certain shape, so it's either a vector or a column.
+
+And that's the data point has the other shape.
+
+So it really depends. In general we're thinking well actually yeah.
+
+In general we're thinking of tall matrices.
+
+And by that I mean that we're thinking of the features that you have for data points or sorry one data point being a row vector,
+
+and then the matrix being made up of loads of examples that are all that all have one row in that matrix, but that's not a given.
+
+So really the answer remains. It depends. Then you ask what operations do we create?
+
+Tests only the ones that you're implementing.
+
+So for your functions then you ask in the matrix manipulations the matrix manipulation functions operate with ndarray or use x2 list.
+
+So, so really I think what you're asking is can there be a numpy array or do they need to be a list so they can be either,
+
+like I said on the last slide as well. But the important thing here is that you cannot use a numpy for your operations.
+
+You have to use standard Python and then you ask for task two.
+
+Do we plot the mean adjusted data to see the effect of applying PCA, or does the original data space mean the raw data?
+
+Yes, the original data space is the raw data, is the data that you found in the file.
+
+So actually over here this should really say original instead of raw.
+
+But yes, it's the the data as you found it in the file that was provided.
+
+And then your last question was around visualisation of the transformed data.
+
+You asked, do you mean data restored after transforming the data using only the most significant eigenvector?
+
+So you're already, um, you've already shown that when we're talking about principal components.
+
+We're really talking about eigenvectors. So that's that's a great insight in itself.
+
+And the answer is yes. And next week I'll show you why that is such an interesting thing to do.
+
+And perhaps at that stage you have figured it out for yourself already.
+
+Okay, so those were the questions that I found in the forum.
+
+So now I'm going to have a quick look through the questions in the chat.
+
+So what I might do actually, for now anyway, is stop sharing, make my own screen a little bit bigger over here so I can see the chat.
+
+Of course. It scrolled all the way up, so just have to find the start again of tonight before I start answering questions from last week.
+
+So Michelle was asking. So this was probably when I was looking at the um, linear regression.
+
+So we're asking is it's just a line equation. But in terms of matrices. Absolutely.
+
+It's just the equation for a line. Correct. Sean was asking does the differentiation for least squares estimate use the chain rule.
+
+Kind of looks like it. Uh, yes it does, because we had a function inside a function that was the outer function was a square.
+
+And then the inner function was just a constant multiplied by the variable.
+
+So that's correct. Yeah. Okay.
+
+Muhammad was asking Keith, please explain how the transpose ends up on top of x when differentiating.
+
+So in this case, I will share my slides again to show you that I'm not going to fully explain it to you.
+
+But what I'm going to show you is why it's really important. So actually let me go out of this and oops, hopefully.
+
+Oh, That was PowerPoint crashing on me. So let's try that again.
+
+I'll first go to the slides and then I'll share because I know that I'm no longer sharing.
+
+Okay, so you were wondering about the.
+
+And Michelle, maybe you can come in there where you're wondering about the transpose over here or in the derivative.
+
+Just. Just scroll back myself now again to see where I did.
+
+I. You asked for the differentiation. So really? Um.
+
+And you will never be asked to do this yourself, so you don't need to fully understand why this is.
+
+But when you start working this out, um, you want to end up with a number in the end, if you,
+
+you know that your wise, for example, you have chosen your Ys to be a long column of numbers.
+
+So a column vector, that means that if you want to subtract, subtract these two,
+
+um quantities over here, that this over here also needs to be a column vector.
+
+Now how can this be a column vector. So over here this is a vector.
+
+This is a matrix. So you then need to have a, a certain um um shape for this first vector.
+
+So we want to end up with a um with a column vector.
+
+So that means that this guy over here has to let me see now to do how am I going wrong now?
+
+Um, yes. To do do do do you see me doing now kind of.
+
+My, my this over here. The the finding the directions. Let me see for a moment.
+
+Um. Yeah.
+
+Sorry. It's the other way around. I should have started over here rather than over here.
+
+That's what. What, um. What called me. So what you get over here is I'm going to assume that this transpose is a row vector.
+
+And I'm multiplying this by this, this matrix over here. So now this is a little bit difficult to do a hand wave for it.
+
+But what you then get is so this is row vector I'm multiplying with each of the columns and multiplying these with each of the columns will give me.
+
+One number. So I'm doing that with loads of them. So the result over here will be a row vector.
+
+So this also needs to be a row vector. Then I can um then I can um subtract them from each other now.
+
+And I'm trying to see I think there is a mistake over here in the equations.
+
+Because if this is a row vector then we need to have a transpose over here.
+
+So this equation is actually wrong. There should have been a transpose over here.
+
+Because the next thing I want to do is I want to multiply a row vector.
+
+This Zsofia needs to be a row vector with a column vector over here, because then I get a number.
+
+If this is a row vector and this is a column vector, I'm actually getting a new matrix.
+
+So I can see this all being a little bit vague. But maybe do this on paper for yourself and you'll see that a there is a mistake in this equation.
+
+So I'll fix that for the slides. But that's how you normally figure out which one needs to be transformed.
+
+So the fact is that in the end, you want to get a number over here.
+
+And really, that's how I should have started. So you want to get a number over here. So that means that I know that this has to be a row factor.
+
+This has to be a column factor, because that's the only way I can get a number out of this.
+
+So this has to be a column vector. So then I know that this has to be a column vector.
+
+And then I can work out what these guys need to be. So that's how you normally go about this.
+
+Now um, if this is still a question, please stick it in the form for next week and I can make out a slide for it,
+
+because that will probably make it easier to understand what I was doing, kind of, um, with my laser point waving.
+
+Okay. Um, Shilpa was asking, why do we square the errors instead of simply adding them?
+
+Yeah, that's a really good question. So you saw on that slide that we have both positive errors and negative errors.
+
+So errors above the line and errors below the line. If you don't square them then a positive error would cancel out a negative error.
+
+And that's not necessarily what what you want to do. You really want to be able to use to see them all as errors rather than saying, oh,
+
+if I if I have a number of positive errors and I have the same number of negative errors, um, that's going to cancel each other out,
+
+because it could be that the sum of the positive numbers is, say, from five data points with massive errors,
+
+and the errors on the that that contribute to the negative data points were from 500 data points.
+
+The answer to that is not necessarily the right solution.
+
+And that's why you square. So Johnson, I think I have, um, answered your question.
+
+From a Christian is asking is just verifying two by two measures sufficient for testing matrix product transpose and inverse?
+
+No, I believe I just need to check if that is indeed true.
+
+And and I believe that's in the.
+
+Um, actually it is. So we must have changed that.
+
+It used to be that you need to do three by three as well. Yes.
+
+We're only asking for two by two. Do I do for inverse?
+
+But others can be. Well so I'm just checking we we used in previous years I know that we had higher but I don't think we're asking for it.
+
+So. And if we're not asking for it then I can't ask you to do it now. So in, um, let me just check.
+
+I'm. Sorry.
+
+I don't want to put you on the right track now. So what I need to do as well is check the rubric.
+
+Yeah. My bad. I shouldn't have taken that out because, yes, I would like you to do it for three by three,
+
+but I'm not asking for it, so we can't ask for that at this stage.
+
+Um, however, and this is and for this reason, you may actually want to do some tests with, for example, a three by three or a three by two.
+
+And actually, yeah. No, I'm going to roll back a little bit over here.
+
+So you're right. We're not asking for three by three.
+
+However a number of things a your implementation should be able to handle any dimension of matrices or factors other than for the inverse.
+
+And the reason for the inverse is not necessary is that the implementation becomes quite tricky,
+
+and it's just not worth your while to understand how that is done.
+
+So the inverse operation only needs to deal with a two by two matrix, but all the others should deal with any dimension matrices that make sense.
+
+So that also means that it may well be worth your while to try some, uh, test cases that are not two by two.
+
+So I'm rolling back on what I said earlier on. It's not just two by two, because if you only do two by two, then you haven't shown,
+
+um, all the you haven't used all the test cases for your functions.
+
+Yeah. So base the test cases on what you believe are good test cases to test all of your functionality.
+
+So sorry for the confusion. Johnson was asked, can I just use lists of lists for my own implementation?
+
+Absolutely. That's, that's that's one of the ways to solve it.
+
+Sean is saying we were cautioned against list comprehension in the last task, just that still apply?
+
+Not necessarily. But if you are invited for an oral exam, Sean, then I may ask you to explain what list comprehension is.
+
+So if you know, if you fully understand what it is, by all means use it.
+
+If you don't, don't copy from someone else because they use it and you think, oh, this looks really neat, you really need to be able to understand it.
+
+That's the only thing I would say there. Kevin is saying, I don't seem to have access to the project on GitLab.
+
+How can I request this please? Kevin, if you had access for activity one, then you have access now as well, or should have access now as well.
+
+If that is not the case, please contact your moderator there.
+
+It could be that they've added you to the project instead of the group,
+
+and that's the only reason that you wouldn't have access anymore if you had access and activity.
+
+You one. Is saying the 50 states error That error handling is very used to prevent matrices of incorrect sizes resulting in runtime errors.
+
+Are we expected to use the exception Python class and or tracks that finally statements or do simple if else statements suffice?
+
+Well, it's a bit of both because you are probably.
+
+And this is again to show you how this would happen in those classes. You are going to throw these types of errors.
+
+So I would use if the analysis and then throw an error.
+
+If you see that the matrices or the vectors that were passed to the function are incorrectly shaped.
+
+So it's a bit of both. And then of course on a higher level you may use a try accept block to use that function.
+
+Angelina is saying in the times one function to calculate weight in the commented size pseudoinverse, but the numpy function was inverse.
+
+That was the formula that you're taught. And when I searched for pseudoinverse, I pseudoinverse.
+
+Sorry, I find a different formula. Okay, so that's, um, an interesting observation, and, um, I'm not sure.
+
+I think I have a slide on that for the next, um, session, and I can explain that then, uh, Angelina.
+
+Why? It's called the pseudoinverse. A little bit hard to do now with hand wave free, so I might skip that for now, if you don't mind.
+
+Um, and it isn't really important for this particular activity.
+
+It just comes out. It's nice to know later on, but at the moment it's it's not about the understanding of linear regression.
+
+So it's purely about the inverse. So what you're implementing is a real inverse.
+
+And the pseudoinverse is really more related to the fact that you are implementing, um, uh, linear regression here.
+
+Um, Karen is saying we want to stop positive areas from counting out negative areas.
+
+Okay, so why square and square root? Why not just use the apse area.
+
+Ignore the sign that is. And so we don't use the square root.
+
+We just stick with the squared error because the square root is actually an expensive enough operation.
+
+So why do it if you don't need it? But it's the same for the absolute because how do you calculate an absolute.
+
+And you can certainly use the absolute error. It is a different error function that can be used for in some cases.
+
+But for linear regression it's the squared error that you use.
+
+I'm just trying to see what the image is. Yeah. Okay.
+
+So that was so Sean posted an image about getting the inverse of a matrix.
+
+And it only needs to be used for two by two matrices.
+
+And over here. And it also says that all other functions should be able to handle matrices of R.
+
+My apologies. I pressed the wrong X on my screen, but I'm back again.
+
+Okay, um. So I think I have exhausted the questions before we, uh, stop.
+
+Anyone with a final question?
+
+If not, then I would say have a good evening and we will see each other, uh, tomorrow for the lunchtime session and then again next Tuesday.
+
+Have a good evening. Take care all. Bye bye. Thank you.
+
+Bye. Thank you. Thank you.
+
