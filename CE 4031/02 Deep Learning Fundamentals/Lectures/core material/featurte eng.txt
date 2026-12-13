@@ -1,0 +1,269 @@
+Chapter 1: Intro
+0:000 secondsChen she's going to talk about data processing and feature exp exploration okay so she will demonstrate how to use Python libraries such as pyit learn
+0:077 secondsstats models and Matt plot L perform pre-modeling steps okay thank you very much all right
+0:1919 secondshi okay so today I'm going to go over pre-modeling I think since pre-modeling isn't something as flashy as actually
+0:2727 secondsdoing the modeling it doesn't get enough attention but if you're actually working on a modeling project a huge portion of it is actually doing the data processing
+0:3535 secondsbefore you actually build the models so I want that to be the focus today so the goal of today's talk is to go over data
+0:4343 secondspre-processing so uh data cleaning feature exploration and also feature engineering and show the impact that it
+0:5050 secondshas on model performance and then on top of that just go over a couple of the pre-modeling steps so it covers quite a
+0:5858 secondslot of material so I'm going to go over it with at a pretty high level but um if you want to talk about any of these in
+1:051 minute, 5 secondsmore detail come find me I'll be very happy to talk about this also um the way I set this up it's very much
+1:131 minute, 13 secondstutorial style I'm going to walk through in a Jupiter notebook can you guys actually see the words I
+1:191 minute, 19 secondscan't okay great um I'm going to walk through both the concepts so the machine learning Concepts the code and also
+1:261 minute, 26 secondspoint out the python Library since this is a python conference after all um and then I'm going to use an edited version
+1:351 minute, 35 secondsof this data set called the adult data set um to do all the pre-processing and the objective is to build a binary
+1:411 minute, 41 secondsclassification model using this data so I used a couple of python libraries but the main ones are numpy
+1:491 minute, 49 secondspandas secondy learn and map plot lib um these four actually cover a decent chunk
+1:551 minute, 55 secondsof the workflow so I'm not I'm sure there's a pretty
+2:032 minutes, 3 secondshuge range in terms of experience with modeling so I just want to give a modeling overview pretty quick pretty high level introduce the data talk about
+2:112 minutes, 11 secondsdata cleaning so dealing with data types um how to handle missing data do more data exploration so how do you detect
+2:182 minutes, 18 secondsoutliers and handle them uh talk about plotting distributions uh going into feature engineering so increasing uh essentially
+2:262 minutes, 26 secondsincreasing dimensionality and also decreasing dimensionality and the benefits of doing both and then finally uh doing feature selection and model
+2:332 minutes, 33 secondsbuilding and uh I'm just going to contrast essentially data sets I have been pre-processed and data sets I haven't to show the impact that it
+2:412 minutes, 41 secondsactually has on model performance so just to give a very brief overview of modeling um it's a
+2:502 minutes, 50 secondsstatistical technique to predict some kind of given outcome in today's example it's going to be a binary classification model so what this means is you're
+2:592 minutes, 59 secondstrying to predict the probability that observation belongs to one of two groups so this is the kind of thing that occurs
+3:063 minutes, 6 secondspretty often in real life so for example if I want to predict whether a given person will vote for Clinton or Trump in
+3:133 minutes, 13 secondsthe next campaign or whether or not I want to figure out if a person will be uh diagnosed with diabetes in the next year or whether your uh credit card
+3:223 minutes, 22 secondscompany wants to figure out if a certain transaction is actually fraudulent so this is the kind of thing that happens all the time
+3:323 minutes, 32 secondsso in terms of your data you're dividing it up into inputs and outputs so inputs are those predictors these are also called uh independent variables or also
+3:413 minutes, 41 secondscalled features I'm going to use the word features because that's I like that better um and then there are outputs so these are this is essentially the
+3:493 minutes, 49 secondsvariable you're trying to predict so this is called the outcome and also the dependent variable and essentially what a model does is it explains the effect
+3:573 minutes, 57 secondsthat these features have on the given outcome and to assess how well your model is doing the way you would do this is you
+4:054 minutes, 5 secondswould divide up your data into train and test sets you would build that model on a train set and then you actually make predictions in the test set and then
+4:124 minutes, 12 secondsfigure out assess essentially whether those predictions match the actual outcomes and there are tons of metrics for doing this but um the one I'm going
+4:214 minutes, 21 secondsto use and a very commonly accepted one is the area under the rock curve so this essentially just measures the true
+4:274 minutes, 27 secondspositive to false positive rates there are tons and tons of models that could be used for binary classification
+4:364 minutes, 36 secondsso logistic regression random forests gradient boosted trees uh support Vector machines so tons of different types of
+4:444 minutes, 44 secondsmodels um we're going to go simple today we're going to choose a logistic regression in Psych
+4:524 minutes, 52 secondslearn so before we get started I want to just give a little bit of introduction to the data so the task is using given
+4:594 minutes, 59 secondsattributes about a person predict whether or not their income is going to be less than or greater than
+5:075 minutes, 7 seconds50k so you could just import your data take a look at it so you have a bunch of different
+5:145 minutes, 14 secondsfeatures there's age work class education level number of years of education um how many hours they work
+5:225 minutes, 22 secondsfor week race gender and then they have this outcome variable which is the income so whether or not somebody makes
+5:295 minutes, 29 secondsless or uh or greater than 50k a year we probably want to take a look at our
+5:365 minutes, 36 secondsincome and you're not so you can notice over here that more people make less than 50k than greater than 50k and just
+5:445 minutes, 44 secondsfor the ease the modeling we want to transform this outcome variable income into zeros and ones so if
+5:525 minutes, 52 secondssomebody makes less than 50k that will be a zero if they make more then it'll be a one and then you will also divide
+6:006 minutesup your uh outcome and your features into two different sets so this X over here represents um essentially a data
+6:076 minutes, 7 secondsframe of all your features and then the Y represents your outcome so it's a series and then just take a look at what
+6:156 minutes, 15 secondsthat looks like so this is exactly what it was before is that now it doesn't have this income over here and then your
+6:236 minutes, 23 secondsy will just have your income zeros and ones which is also your outcome income outcome
+6:316 minutes, 31 secondsum so the first thing you do is do some basic data cleaning um the first thing you deal with is data types so there are three
+6:406 minutes, 40 secondsmain types of data uh numeric so that's usually uh represented as an INT or a float um and it could be anything like
+6:496 minutes, 49 secondsincome or age so just a number there are also categorical variables so categoric goals um are things like gender or
+6:576 minutes, 57 secondsnationality um and can't really be represented very well in the form of numbers so for example what does it what
+7:047 minutes, 4 secondswhat numerical value does female or male have it doesn't really make sense um and then the last one's ordinal so ordinal
+7:127 minutes, 12 secondsis similar to categorical as so it has essentially a scale but that scale is a very um arbitrary numeric scale so it
+7:197 minutes, 19 secondscould be anything like low medium High um short medium height tall um but you
+7:277 minutes, 27 secondsknow the distance between each one of those Cate categories um could be different and models can only handle
+7:347 minutes, 34 secondsnumeric features so if you if you want to build models and categorical or ordinal features you have to convert them somehow into
+7:437 minutes, 43 secondsnumeric and you can do this using um so you can do this by transforming that categorical variable into a set of dummies so this set of dummies will
+7:527 minutes, 52 secondsessentially so essentially each categorical feature will be transformed into uh dummies that essentially
+8:008 minutesrepresent each unique category and those would be ones and zeros so female you could be one or zero male also one or
+8:088 minutes, 8 secondszero and this is just an example that so education over here is a categorical feature so you have a bachelor's degree
+8:168 minutes, 16 secondsa high school degree um maybe you didn't finish high school so you have uh 11th grade
+8:248 minutes, 24 secondsdegree um one great thing about python it has really great tools that make uh
+8:328 minutes, 32 secondsyour modeling workflow and your pre-modeling workflow really easy so pandas has something called get dummies so instead of building something to
+8:418 minutes, 41 secondsactually make your dummies you can just use this get dummies um also there's also a very similar package in cych
+8:498 minutes, 49 secondslearn called one hot encoder which pretty much does the same thing so then I say get dummies of
+8:578 minutes, 57 secondseducation and essentially takes each one of of those unique categories and then assigns them 01 so over here you see
+9:049 minutes, 4 secondsthat observations 01 Bachelors so if you go to Bates over here observations 0o and one one and
+9:129 minutes, 12 secondsone but you don't necessarily want to dummy up all your categorical um variables so for example if you have
+9:209 minutes, 20 seconds1,000 observations but 999 different categories is not really useful to actually have dummies of those so one
+9:299 minutes, 29 secondsthing you do is just check how many unique categories you have and for this you're not you can
+9:369 minutes, 36 secondsnotice that essentially there aren't that many different categories but for something like native country it's 40 unique categories so maybe we want to
+9:459 minutes, 45 secondstake a look at this and you're seeing that for the most part they all belong to a single
+9:529 minutes, 52 secondscategory when you have a situation where most of the categories are very low frequency you don't have to create dummies for those you could create
+10:0010 minutessomething like other and then essentially uh have other represent low frequency bins so we can do that here so in this
+10:0910 minutes, 9 secondscase bucket um everything that's not the United States is other since most of them fall into the United
+10:1810 minutes, 18 secondsStates and now we have only two categories us or other and you don't want to do this for
+10:2610 minutes, 26 secondsevery single variable so it's just easier to create a dummy list and this dummy list is essentially the names of all the features that you want to
+10:3310 minutes, 33 secondsessentially um make into categor or to dummy up and then just write a simple function that Loops through each of the
+10:4010 minutes, 40 secondscolumns on the list so you're dummying it up you're dropping the original feature which can't be used in a model and then you're adding the dummed
+10:4810 minutes, 48 secondsversion of that feature and this is what it looks like when you do tax so work class um
+10:5710 minutes, 57 secondsrelationship race sex native country are now all dummed
+Chapter 2: Missing Data
+11:0811 minutes, 8 secondsup so now you have everything dummied up and everything's numeric but models also can't really handle missing data the
+11:1611 minutes, 16 secondssimplest solution you might think is oh I'll just remove observations or features that have missing data but this is actually a pretty problematic
+11:2311 minutes, 23 secondsapproach and causes tons of issues for example if it is uh if it's randomly missing um you could potentially lose a time
+11:3111 minutes, 31 secondsyour data which is uh harmful to your model but it's even worse if your data is non-randomly missing so in addition
+11:3811 minutes, 38 secondsto losing a bunch of data you're also potentially introducing biases into your data set so it's no longer representative of the full
+11:4711 minutes, 47 secondspopulation so this is usually a pretty poor solution a good but really simple alternative is just to use imputation
+11:5511 minutes, 55 secondsand what imputation means is you take that missing value and you replace it with another value value based on the non-missing values for that given feature and there's a bunch of different
+12:0312 minutes, 3 secondsstrategies for this you can use mean median or highest frequency value of a given feature and those are usually the most common
+12:1312 minutes, 13 secondsones so we're going to take a look at our data set again say how much of our data is missing so you can see over here
+12:2012 minutes, 20 secondsthat these features have 107 57 and 48 missing values um again site get learn comes
+12:3012 minutes, 30 secondsinto the rescue and it has a really great thing called imputer which essentially just lets you impute all the
+12:3712 minutes, 37 secondsmissing values um I'm going to say this is what my missing values look like what strategy do I want to use I want to use
+12:4412 minutes, 44 secondsmedium median and then I also want to do a long columns so now I just
+12:5312 minutes, 53 secondsimpute and now I've actually looked at how many values are missing I'm seeing that there are no more Miss
+13:0013 minutesvalues so now at this stage
+13:1013 minutes, 10 secondssorry you can you can actually oh yeah sorry um the question is for psych learn you can't use a pandas data frame um you
+13:1913 minutes, 19 secondscan um and I can show you later that I'm putting a panda's data frame into a psyched
+13:2713 minutes, 27 secondsmodel um um so for where was I
+13:3613 minutes, 36 secondsat okay so right now essentially your data is in a place that you've actually build a model but you know this data
+13:4413 minutes, 44 secondscleaning isn't the only part of pre-modeling there's tons of things you can do and so far in terms of the workflow that I've shown you a lot of it
+13:5113 minutes, 51 secondscan be generalized and automated that's why I created functions for them but um just understanding the problem understanding the do
+13:5913 minutes, 59 secondsand understanding your data is extremely important for building High performing models so this section gives some tools
+14:0614 minutes, 6 secondsessentially to explore your data to make smarter
+Chapter 3: Outlier Detection
+14:1514 minutes, 15 secondsdecisions uh so the first one is outlier detection so a simple definition of an outlier is it's an observation that
+14:2414 minutes, 24 secondsessentially just deviates drastically from other observations in a data set and this can occur one of two ways it could it can occur naturally so if you
+14:3314 minutes, 33 secondshave a data set of um incomes Mark Zuckerberg will be an outlier in that just because he's much wealthier than
+14:4014 minutes, 40 secondsmost of us um but you can also have it occur um because of some kind of error and this could be some kind of measurement error because your machine
+14:4914 minutes, 49 secondsis having an issue that day or it could be human error so somebody could be putting in their weight and instead of type being 200 lb they add extra zero
+14:5814 minutes, 58 secondsand it's 2,000 lb um so that's unlikely the actual person's weight so why are outliers
+15:0715 minutes, 7 secondsproblematic if they're naturally occurring they're not necessarily problematic but it can skew the model by
+15:1415 minutes, 14 secondsaffecting the slope and this is just an image of that so this is a data set with no outliers put some outliers over here
+15:2315 minutes, 23 secondsand then suddenly the slop is changed but also um if it's an error it's problematic because it's really
+15:3115 minutes, 31 secondsindicative of data quality issues and since it's data quality issues it's not really information that you really want to be using so you can honestly treat
+15:3815 minutes, 38 secondsthem at the same way as you do with missing values so using something like imputation um there are many many different approaches for detecting
+15:4715 minutes, 47 secondsoutliers there are actually entire textbooks dedicated just to this topic but I'm just going to go uh pretty
+15:5415 minutes, 54 secondsquickly over two of them one is Tiki's intertile range and the other is Den uh kernel density
+16:0516 minutes, 5 secondsestimation so tuy intertile range essentially just identifies extreme values in your set of
+16:1216 minutes, 12 secondsdata it's defined as essentially so the inter quti range is Q3 minus qual 3 minus quti 1 so values below quti 1
+16:2116 minutes, 21 secondsminus 1.5 * inter quti range or above uh qule 3 + 1.5 * qule 3- is quartal one so
+16:3016 minutes, 30 secondsthe inter quartal range um will help you find your extreme values and this 1.5 is a little bit of an arbitrary number if
+16:3816 minutes, 38 secondsyou want to find the most most extreme values um you could change 1.5 to some other kind of multiplier and a lot of people like to
+16:4616 minutes, 46 secondsuse standard deviation from the mean as um as a way to detect allers but I prefer Tuki simply because it doesn't
+16:5416 minutes, 54 secondshave some of the problems that standard deviation from the mean does so it doesn't make assumptions about normality it also is less sensitive to very
+17:0117 minutes, 1 secondextreme values and this sort of demonstrates what it is so if you have this um Vector
+17:0917 minutes, 9 secondsof data you have your first quartile your third quartile the range is the difference between these two and then
+17:1717 minutes, 17 secondsyou have this multiplier 1.5 um and then essentially you have a floor and a ceiling and then the floor
+17:2417 minutes, 24 secondsis less than the first quartile minus this number and then the the ceiling is
+17:3117 minutes, 31 secondsquti 3 plus uh this number over here so in this case five six and seven and 104 and 132 are your
+17:4017 minutes, 40 secondsoutliers and you could write a pretty simple function to do this for a given um uh given feature so find cartel 1 and
+17:5017 minutes, 50 secondsthree um the difference find the floor and ceiling and if it's below the floor but or or above the ceiling then
+17:5717 minutes, 57 secondsessentially it'll just give you your outliers so if we do this for age you're just seeing that the outliers in
+18:0318 minutes, 3 secondsthis case are people who are older who are still getting income and the reason I also give
+18:1218 minutes, 12 secondsindices is because it's usually helpful to have indices if you're interested in imputing or or something else afterwards then this is a good way to access those
+18:2118 minutes, 21 secondsdata points the other method is Kernel density estimates so this is a non-parametric way to estimate ability
+18:2918 minutes, 29 secondsdensity function of a given feature um it runs a little bit slower than Tuki since it's not as simple but one
+18:3618 minutes, 36 secondsadvantage is that Tuki looks like extreme values um but kernel densities has the ability to capture things in
+18:4418 minutes, 44 secondsthings like bodal distributions that um extreme values would never capture so this is also just a pretty
+18:5118 minutes, 51 secondssimple function and psych learn has um oh actually I use uh there is a cych learn implementation but this is
+18:5918 minutes, 59 secondsactually the stats model implementation of it they're actually pretty similar but um this is a unit Vari kernel
+19:0619 minutes, 6 secondsdensity estimator um so you can find this univariate on a
+19:1519 minutes, 15 secondsscaled version of your uh of your input feature and then essentially come up with something pretty
+19:2319 minutes, 23 secondssimilar where it's just a lot of people who are older who are working
+Chapter 4: Distribution of Features
+19:3319 minutes, 33 secondsalso the other thing um that you can look at is distribution of features so the simplest way to do that is using a histogram so um if you're not familiar
+19:4219 minutes, 42 secondswith histograms the x-axis represents value bins and then the y- axis represents the frequency of observations falling into those bins and other things
+19:5119 minutes, 51 secondsthat could be interesting to look at is uh histograms uh broken up by your outcome categories so um um when
+19:5919 minutes, 59 secondssomebody makes less than 50k or greater than 50k or by some other category so um age or like income distributed by or
+20:0920 minutes, 9 secondsdivided up by gender or something um and then map plot lib makes it really easy to make a
+20:1820 minutes, 18 secondssimple histogram so this is the one is just of age and then this is a function that does something similar but now it
+20:2520 minutes, 25 secondsbreaks it down by your outcome variable so you're able to look at the
+20:3120 minutes, 31 secondsdistribution of age when um the dependent or the outcome variable zero
+20:3820 minutes, 38 secondsso when somebody makes less than 50k so that's in the blue and also when they make greater than 50k so that's in the
+Chapter 5: Future Engineering
+20:5120 minutes, 51 secondsgreen so once you have um you you done your exploration and your data cleaning another thing that's important is
+20:5920 minutes, 59 secondsfeature engineering and in terms of feature engineering I like to divide up into essentially two classes um the first is increasing dimensionality and
+21:0821 minutes, 8 secondsthe second is decreasing dimensionality it's advantageous to do both and what I mean by uh increasing dimensionality is
+21:1421 minutes, 14 secondsessentially creating new features so if you're very familiar with your data you probably have a lot of great domain
+21:2121 minutes, 21 secondsknowledge for building out features but a good automated way to do it is looking for interactions amongst your features
+21:3121 minutes, 31 secondsand a simple so there you could do two-way three-way interactions so this is a simple two-way interaction so X3 is
+21:3821 minutes, 38 secondsequal to X1 * X2 and X3 is your interaction and X1 and X2 um are the
+21:4521 minutes, 45 secondsvariables you're your so X3 is interaction of the first two and this could probably be explained
+21:5321 minutes, 53 secondsbetter with an example so
+22:0322 minutes, 3 secondsso say that you're interested in predicting somebody's sentiments toward climate change so whether or not they care about climate change um and are
+22:1222 minutes, 12 secondsconcerned about it and so you have two variables which are education and political ideology um so you could obviously put
+22:2022 minutes, 20 secondsboth those features into your model but another interesting to thing to look at is also the interaction between the two variables
+22:2922 minutes, 29 secondsso what you can tell here is um if somebody is extremely liberal or moderate um as their as their education
+22:3922 minutes, 39 secondsincreases they actually more concerned about climate change while if somebody's extremely conservative it actually has the opposite effect so with the increase
+22:4822 minutes, 48 secondsin education they're more likely to care less about climate change and if you're just looking at education as a whole
+22:5622 minutes, 56 secondsthese almost cancel each other out in the in the aggregated data but by creating an interaction term you're able to separate those out and essentially
+23:0423 minutes, 4 secondsthis interaction between these features these two features provide more information than just like the features
+23:1023 minutes, 10 secondsalone but one thing to note is um interaction terms really blow up your
+23:1723 minutes, 17 secondsdata so essentially if you have 10 features you have 45 two-way interactions if you have Fe 50 features
+23:2523 minutes, 25 secondsyou have over a thousand if you have 100 features it's almost 5,000 and then if you have 500 features you get over
+23:3223 minutes, 32 seconds100,000 so you don't necessarily want your data set to grow so big and it's not really recommended to just go and
+23:4123 minutes, 41 secondshave these kind of inter 100,000 interaction terms on your data so if you know your data well and
+23:4823 minutes, 48 secondsyou know potential areas for interactions it's better to use domain knowledge rather than creating 100,000 interactions and dimensionality has
+23:5723 minutes, 57 secondsessentially benefits and cost it's very beneficial because essentially you're adding new information but it's also really costly um one because
+24:0624 minutes, 6 secondscomputationally it's very inefficient and also two it causes issues with potentially overfitting your
+24:1324 minutes, 13 secondsmodel so you're always trying to find the balance between you know adding more information but also not having it uh be
+24:2024 minutes, 20 secondstoo high dimensional so uh psych learn has um
+24:2824 minutes, 28 secondsEssen a tool to let you build interaction terms across all your variables since our data set isn't too high dimensional this is something I
+24:3624 minutes, 36 secondsfeel a little bit okay with doing so um this is just a function that's called add interactions you input your um set
+24:4424 minutes, 44 secondsof features and then it creates uh two-way interactions between all those features and then since um the
+24:5024 minutes, 50 secondsinteraction terms for dummed um categories for within a uh categorical
+24:5924 minutes, 59 secondsfeature is always going to be zero you remove those so over here we're just adding
+25:0725 minutes, 7 secondsinteractions for X so now you can see you have interaction between race is white and also gender is female um Race
+25:1725 minutes, 17 secondsWhite gender is male and so forth so now your data set is actually pretty big
+25:2325 minutes, 23 secondsit's about 1,700 features now so the opposite of doing things like uh
+Chapter 6: Principal Component Analysis
+25:3225 minutes, 32 secondsfinding interactions or building new features is to go the other way around where you're doing dimensionality reduction and one of the most common
+25:4025 minutes, 40 secondsways of doing dimensionality reduction is using something called uh principle component analysis so it's short short is uh PCA and essentially this is a
+25:4925 minutes, 49 secondstechnique that transforms your data set from many many features into a couple of principal components that essentially summarize the variants that underly your
+25:5725 minutes, 57 secondsdata and the way it's calculated is um it finds a linear combinations of your features that maximizes variance at the
+26:0526 minutes, 5 secondssame time it really is mindful that there is zero correlation with the previously calculated principal
+26:1226 minutes, 12 secondscomponents there are tons of use cases for this so if you have super high dimensional data this is a good way to
+26:1926 minutes, 19 secondsreduce the number of Dimensions also um if you have really poor observation to feature ratio this is a good way to do
+26:2826 minutes, 28 secondsum to fix that problem and it's also really good if you have a data set of really highly correlated variables because um essentially it's just going
+26:3626 minutes, 36 secondsto take the variance from all those uh from all those variables so that it doesn't have that kind of correlation anymore but the main downside of using
+26:4526 minutes, 45 secondssomething like PCA is it makes the model really hard to interpret for example if you're predicting income H makes sense
+26:5226 minutes, 52 secondsum education makes sense but um principal component number one two and three don't really make
+27:0127 minutes, 1 secondsense and this is just an image of what it looks like so you take all these different features Education Health housing uh climate and then essentially
+27:1027 minutes, 10 secondsyou're creating uh in this case two components out of all those features and um psyit has a really great
+27:1827 minutes, 18 secondsum implementation where you essentially just tell it I want uh and components is to and it transforms your entire data
+27:2627 minutes, 26 secondsset into uh 10 new features so again um one of the problems
+27:3627 minutes, 36 secondsis that it is a bit hard to interpret these are just arbitrary principal components so it's really hard to talk
+27:4327 minutes, 43 secondsto for example a client or somebody using the model and tell them the drivers of their uh Target outcome variable because you'll just have to
+27:5227 minutes, 52 secondstell them it's principal component one and then and so the last part is
+Chapter 7: Build Your Models
+28:0028 minutesonce you build your new features once you have your data cleaned once it's in a form accessible for modeling you can actually build your
+28:0728 minutes, 7 secondsmodels so the first step is just split your data into train and test so there's a really easy way to do this using train
+28:1528 minutes, 15 secondstest split init and now you notice that originally you have about uh 14 features one of
+28:2428 minutes, 24 secondsthis is the income and now you have more than 1,700 features
+Chapter 8: Feature Selection
+28:3228 minutes, 32 secondsum since you have 1,700 features this can be a bit problematic um one because you only have 500 observ 5,000
+28:4128 minutes, 41 secondsobservations um also Computing time is slower and also you have issues with overfitting so the thing that you also
+28:4928 minutes, 49 secondswant to do is make sure that you select a couple of your features and not all of them and there are you know entire
+28:5628 minutes, 56 secondstextbooks on how to do featur importance and feature selection but I'm going to go with a really simple method um
+29:0429 minutes, 4 secondsoops I missed it uh so o so I'm going to go with a really
+29:1229 minutes, 12 secondssimple method which is Select K best in Psych learn um and this is a unit variant method of doing this so
+29:2029 minutes, 20 secondsessentially it just looks at the outcome and the relationship with uh each one of the features and selects the K number of
+29:2629 minutes, 26 secondsbest features so now
+29:3529 minutes, 35 secondsum this is your your list of selected features so you can notice like there are a lot of interactions here so things
+29:4329 minutes, 43 secondslike age and hours per week so how much they work age and education
+29:5029 minutes, 50 secondsuh um things like education number and hours that they work so tons of interaction terms within your your
+29:5829 minutes, 58 secondsselected features then you could build uh a simple model so I'm just using a logistic regression model in py learn
+30:0730 minutes, 7 secondsand then I'm going to use um the area under the rock curve to determine how good that model is so over here we see that our Au is 88
+Chapter 9: Unprocessed Data
+30:1630 minutes, 16 secondswhich is pretty decent model but I think it's important to have a a source of comparison because we're
+30:2530 minutes, 25 secondstalking about how pre-processing actually helps you improve um your model performance so let's build a second
+30:3230 minutes, 32 secondsmodel on unprocessed data we have to still process it a little bit in that you know it still can't handle
+30:3930 minutes, 39 secondscategorical variables it still can't handle missing data so let's do it um using the approaches I warned you
+30:4830 minutes, 48 secondsagainst so uh just get rid of things that can't be uh inserted into the model so get rid of uh non-numeric columns um
+30:5730 minutes, 57 secondsand also um get rid of rows that have missing
+31:0431 minutes, 4 secondsdata and then now try to build that model so you notice here that the AC went down significantly so the AC is at
+31:1331 minutes, 13 seconds631 which isn't well it's sort of awful uh because I mean 0. five Is Random so that's pretty close to 0. five so this
+31:2131 minutes, 21 secondsis not a good model and just for comparison purposes so the first model was Data pre processing and also notice that it was
+31:3031 minutes, 30 secondsvery simple data pre-processing it wasn't even that I was doing that much or using any kind of domain knowledge at all it was like very automated ways of
+31:3731 minutes, 37 secondsdoing pre processing it had AC 088 and then without it's 61 so that's a 44% Improvement using pretty automated
+31:4731 minutes, 47 secondsuh techniques I think I still have uh five
+31:5331 minutes, 53 secondsminutes for questions uh I can't see
+32:0032 minutesanyone just Shout
+32:3232 minutes, 32 secondsyeah um in general regularization I think is better than PCA in almost all cases um that I worked with um some of
+32:4132 minutes, 41 secondsthe cases where I've used PCA that are that's good is with things that are really high dimensional so for example
+32:4932 minutes, 49 secondsthings like Text data so if you uh use something like bag of words or something like that and you have really really high dimensional data I found that's
+32:5632 minutes, 56 secondsreally helpful um but in most cases if you have like 500 features or something like that um regularization is usually
+33:0433 minutes, 4 secondsum better and more ideal for my experience sorry what was
+33:1633 minutes, 16 secondsthat yeah I'm GNA post the notebooks in the data set sorry oh yeah um will I post this
+33:2433 minutes, 24 secondsnotebook to GitHub yeah I definitely will and um and then I'll how do is there a way I
+33:3133 minutes, 31 secondscan send out like an email with a link yes okay okay yeah I'll post everything
+33:3733 minutes, 37 secondsup from this notebook to to GitHub any other questions just shout I
+33:4533 minutes, 45 secondsI can't see anyone
+33:5833 minutes, 58 secondsgr what do you mean is like processing they're actually pretty fast
+34:0534 minutes, 5 secondsand a lot of the things like um a lot of the things that in my functions here since this is a smaller data set didn't
+34:1234 minutes, 12 secondsreally paralyze but then if I had a bigger data set that I'm working with it's pretty easy to paralyze a lot of these things as well so I mean unless
+34:2034 minutes, 20 secondsyou're working with data sets in you know in like uh that are much much much bigger than
+34:2834 minutes, 28 secondsuh compute time isn't terrible what the long the longest I've
+34:3634 minutes, 36 secondshad um the longest I've had I was working on sets of data that didn't fit into memory so I was doing it a single
+34:4334 minutes, 43 secondsrow at a time and that was on a data set of about 17 billion rows so that took like a week or something that it
+34:5134 minutes, 51 secondswas pretty long a week yeah or maybe longer but I mean in normal situations
+34:5934 minutes, 59 secondsthese are actually pretty high performance for example uh uh for outlier detection kernel densities is actually much faster than some of the
+35:0835 minutes, 8 secondsmore Advanced Techniques um so like something like one class svms or something takes a lot longer so these
+35:1635 minutes, 16 secondsare actually pretty efficient compared to more complex techniques but they're also a little bit simpler than those as
