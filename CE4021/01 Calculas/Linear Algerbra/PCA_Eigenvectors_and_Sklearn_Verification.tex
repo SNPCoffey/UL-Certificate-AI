@@ -1,0 +1,895 @@
+% PCA: Eigenvectors of the Covariance Matrix and Scikit-learn Verification
+% Introductory Machine Learning Mathematics
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    pdftitle={PCA: Eigenvectors of the Covariance Matrix and Scikit-learn Verification}
+}
+
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    columns=fullflexible,
+    frame=single,
+    breaklines=true,
+    showstringspaces=false
+}
+
+\title{Principal Component Analysis (PCA)\\
+\large Eigenvectors of the Covariance Matrix and Verification with Scikit-learn}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+Principal Component Analysis (PCA) is an \textbf{unsupervised machine learning}
+method used primarily for dimensionality reduction. PCA transforms a dataset
+into a new coordinate system whose axes are chosen according to the directions
+of maximum variance in the data.
+
+For a dataset with two features, PCA can be understood geometrically as finding
+a direction through the data along which the observations vary the most. This
+direction is called the \textbf{first principal component}, or PC1.
+
+The mathematical procedure is closely related to the eigenvalues and
+eigenvectors of the covariance matrix:
+
+\[
+\boxed{\text{Principal components are the eigenvectors of the covariance matrix}}
+\]
+
+and
+
+\[
+\boxed{\text{The corresponding eigenvalues measure the variance along those directions.}}
+\]
+
+This exercise demonstrates the connection between the underlying linear
+algebra and the implementation provided by the Scikit-learn PCA toolbox.
+
+\section{Step 1: Define the Dataset}
+
+Consider the following dataset containing ten observations and two features:
+
+\[
+X =
+\begin{bmatrix}
+2 & 3\\
+3 & 4\\
+4 & 5\\
+5 & 7\\
+6 & 8\\
+7 & 9\\
+8 & 10\\
+9 & 11\\
+10 & 12\\
+11 & 14
+\end{bmatrix}.
+\]
+
+There are
+
+\[
+n=10
+\]
+
+observations and
+
+\[
+p=2
+\]
+
+features.
+
+Therefore,
+
+\[
+X\in\mathbb{R}^{10\times2}.
+\]
+
+In machine learning terminology:
+
+\begin{itemize}
+    \item Each \textbf{row} represents one observation or sample.
+    \item Each \textbf{column} represents one feature or variable.
+    \item The matrix $X$ is the feature matrix.
+\end{itemize}
+
+The Python representation is:
+
+\begin{lstlisting}
+X = np.array([
+    [2.0, 3.0],
+    [3.0, 4.0],
+    [4.0, 5.0],
+    [5.0, 7.0],
+    [6.0, 8.0],
+    [7.0, 9.0],
+    [8.0, 10.0],
+    [9.0, 11.0],
+    [10.0, 12.0],
+    [11.0, 14.0]
+])
+\end{lstlisting}
+
+The two features exhibit a strong positive relationship. As Feature 1
+increases, Feature 2 generally increases.
+
+\section{Step 2: Calculate the Mean and Centre the Data}
+
+PCA is normally performed on centred data. First calculate the mean of each
+feature.
+
+For feature $j$, the mean is
+
+\[
+\bar{x}_j =
+\frac{1}{n}
+\sum_{i=1}^{n}x_{ij}.
+\]
+
+For the two-feature dataset,
+
+\[
+\bar{\bm{x}}
+=
+\begin{bmatrix}
+\bar{x}_1 & \bar{x}_2
+\end{bmatrix}.
+\]
+
+For the example,
+
+\[
+\bar{x}_1 =
+\frac{2+3+4+5+6+7+8+9+10+11}{10}
+=6.5
+\]
+
+and
+
+\[
+\bar{x}_2 =
+\frac{3+4+5+7+8+9+10+11+12+14}{10}
+=8.3.
+\]
+
+Thus,
+
+\[
+\bar{\bm{x}}
+=
+\begin{bmatrix}
+6.5 & 8.3
+\end{bmatrix}.
+\]
+
+The centred dataset is obtained by subtracting the feature mean from every
+observation:
+
+\[
+X_c = X-\bar{\bm{x}}.
+\]
+
+For example, the first observation becomes
+
+\[
+\begin{bmatrix}
+2 & 3
+\end{bmatrix}
+-
+\begin{bmatrix}
+6.5 & 8.3
+\end{bmatrix}
+=
+\begin{bmatrix}
+-4.5 & -5.3
+\end{bmatrix}.
+\]
+
+In Python:
+
+\begin{lstlisting}
+mean = np.mean(X, axis=0)
+X_centered = X - mean
+\end{lstlisting}
+
+Centreing is important because PCA is concerned with variation around the mean
+of the data rather than the absolute location of the data.
+
+\section{Step 3: Calculate the Covariance Matrix}
+
+The covariance matrix describes the variance of each feature and the
+relationship between pairs of features.
+
+For two variables $X_1$ and $X_2$, the sample covariance matrix is
+
+\[
+C =
+\begin{bmatrix}
+\operatorname{Var}(X_1) &
+\operatorname{Cov}(X_1,X_2)\\
+\operatorname{Cov}(X_2,X_1) &
+\operatorname{Var}(X_2)
+\end{bmatrix}.
+\]
+
+The sample covariance between two variables is
+
+\[
+\operatorname{Cov}(X,Y)
+=
+\frac{1}{n-1}
+\sum_{i=1}^{n}
+(x_i-\bar{x})(y_i-\bar{y}).
+\]
+
+The variance is the special case
+
+\[
+\operatorname{Var}(X)
+=
+\frac{1}{n-1}
+\sum_{i=1}^{n}
+(x_i-\bar{x})^2.
+\]
+
+For the dataset, the covariance matrix is approximately
+
+\[
+C =
+\begin{bmatrix}
+9.1667 & 10.5556\\
+10.5556 & 12.2333
+\end{bmatrix}.
+\]
+
+The Python implementation is:
+
+\begin{lstlisting}
+covariance_matrix = np.cov(
+    X_centered,
+    rowvar=False
+)
+
+print(covariance_matrix)
+\end{lstlisting}
+
+The diagonal entries represent the variances of the individual features.
+
+The off-diagonal entries represent covariance. The relatively large positive
+covariance indicates that the two features tend to increase together.
+
+The covariance matrix is symmetric:
+
+\[
+C=C^T.
+\]
+
+This property is important because symmetric covariance matrices have real
+eigenvalues and mutually orthogonal eigenvectors.
+
+\section{Step 4: Calculate the Eigenvalues and Eigenvectors}
+
+The next step is to calculate the eigenvalues and eigenvectors of the
+covariance matrix.
+
+For a square matrix $C$, an eigenvector $\bm{v}$ and its corresponding
+eigenvalue $\lambda$ satisfy
+
+\[
+C\bm{v}=\lambda\bm{v}.
+\]
+
+Equivalently,
+
+\[
+(C-\lambda I)\bm{v}=0,
+\]
+
+where $I$ is the identity matrix.
+
+For a non-zero solution to exist, the determinant must satisfy
+
+\[
+\det(C-\lambda I)=0.
+\]
+
+The solutions $\lambda$ are the eigenvalues. Once an eigenvalue has been
+obtained, its corresponding eigenvector can be calculated by solving
+
+\[
+(C-\lambda I)\bm{v}=0.
+\]
+
+NumPy provides this calculation through
+
+\begin{lstlisting}
+eigenvalues, eigenvectors = np.linalg.eig(
+    covariance_matrix
+)
+\end{lstlisting}
+
+For this dataset, there will be two eigenvalues and two corresponding
+eigenvectors because the covariance matrix is $2\times2$.
+
+Conceptually,
+
+\[
+C
+\begin{bmatrix}
+v_1\\
+v_2
+\end{bmatrix}
+=
+\lambda
+\begin{bmatrix}
+v_1\\
+v_2
+\end{bmatrix}.
+\]
+
+The eigenvectors identify directions in the original feature space. The
+eigenvalues quantify the variance associated with those directions.
+
+\section{Step 5: Sort the Eigenvalues and Eigenvectors}
+
+The eigenvalues returned by NumPy are not necessarily ordered from largest
+to smallest.
+
+PCA orders its principal components according to decreasing variance.
+Therefore, the eigenvalues and their corresponding eigenvectors should be
+sorted.
+
+The sorting code is:
+
+\begin{lstlisting}
+indices = np.argsort(eigenvalues)[::-1]
+
+eigenvalues = eigenvalues[indices]
+eigenvectors = eigenvectors[:, indices]
+\end{lstlisting}
+
+After sorting,
+
+\[
+\lambda_1 \geq \lambda_2.
+\]
+
+The eigenvector corresponding to $\lambda_1$ is the first principal component:
+
+\[
+\boxed{\mathrm{PC1}=\bm{v}_1}.
+\]
+
+The eigenvector corresponding to $\lambda_2$ is the second principal
+component:
+
+\[
+\boxed{\mathrm{PC2}=\bm{v}_2}.
+\]
+
+Because the covariance matrix is symmetric, the principal component
+directions are orthogonal:
+
+\[
+\bm{v}_1^T\bm{v}_2=0.
+\]
+
+This means that PC1 and PC2 describe perpendicular directions in the original
+feature space.
+
+\section{Step 6: Calculate the Explained Variance}
+
+The eigenvalues tell us how much variance is associated with each principal
+component.
+
+The total variance is
+
+\[
+\lambda_{\mathrm{total}}
+=
+\sum_{j=1}^{p}\lambda_j.
+\]
+
+For two features,
+
+\[
+\lambda_{\mathrm{total}}
+=
+\lambda_1+\lambda_2.
+\]
+
+The proportion of variance explained by principal component $j$ is
+
+\[
+r_j =
+\frac{\lambda_j}
+{\displaystyle\sum_{k=1}^{p}\lambda_k}.
+\]
+
+In Python:
+
+\begin{lstlisting}
+explained_variance_ratio = (
+    eigenvalues / np.sum(eigenvalues)
+)
+\end{lstlisting}
+
+The explained variance ratios satisfy
+
+\[
+\sum_{j=1}^{p}r_j=1.
+\]
+
+For example, if
+
+\[
+r_1=0.998
+\]
+
+then PC1 explains approximately
+
+\[
+99.8\%
+\]
+
+of the variance in the original dataset.
+
+This provides a quantitative justification for reducing the dimensionality from
+
+\[
+2D\rightarrow1D.
+\]
+
+If almost all the variance is represented by PC1, the second component contains
+relatively little information about the overall variation in this dataset.
+
+\section{Step 7: Compare the NumPy Results with Scikit-learn PCA}
+
+Scikit-learn provides a convenient implementation of PCA:
+
+\begin{lstlisting}
+pca = PCA(n_components=2)
+
+pca.fit(X)
+\end{lstlisting}
+
+The principal component directions are available using
+
+\begin{lstlisting}
+pca.components_
+\end{lstlisting}
+
+The explained variances are available using
+
+\begin{lstlisting}
+pca.explained_variance_
+\end{lstlisting}
+
+and the explained variance ratios are available using
+
+\begin{lstlisting}
+pca.explained_variance_ratio_
+\end{lstlisting}
+
+The important comparison is:
+
+\[
+\boxed{
+\text{NumPy eigenvectors}
+\approx
+\text{Scikit-learn PCA components}
+}
+\]
+
+and
+
+\[
+\boxed{
+\text{NumPy eigenvalues}
+\approx
+\text{Scikit-learn explained variances}
+}
+\]
+
+subject to numerical precision and the possible reversal of eigenvector signs.
+
+There is also an important difference in how the eigenvectors are stored.
+
+NumPy stores eigenvectors as columns:
+
+\[
+V=
+\begin{bmatrix}
+| & |\\
+\bm{v}_1 & \bm{v}_2\\
+| & |
+\end{bmatrix}.
+\]
+
+Therefore, the first eigenvector is
+
+\[
+V[:,0].
+\]
+
+Scikit-learn stores principal components as rows:
+
+\[
+\begin{bmatrix}
+\bm{v}_1^T\\
+\bm{v}_2^T
+\end{bmatrix}.
+\]
+
+Therefore, the first principal component is
+
+\[
+\texttt{pca.components\_[0]}.
+\]
+
+A direct comparison can be made using:
+
+\begin{lstlisting}
+print("NumPy PC1:")
+print(eigenvectors[:, 0])
+
+print("Scikit-learn PC1:")
+print(pca.components_[0])
+\end{lstlisting}
+
+\section{Step 8: Understand the Eigenvector Sign Ambiguity}
+
+One apparent discrepancy between NumPy and Scikit-learn is that a principal
+component may have the opposite sign.
+
+Suppose NumPy returns
+
+\[
+\bm{v}
+=
+\begin{bmatrix}
+0.65\\
+0.76
+\end{bmatrix}
+\]
+
+while Scikit-learn returns
+
+\[
+-\bm{v}
+=
+\begin{bmatrix}
+-0.65\\
+-0.76
+\end{bmatrix}.
+\]
+
+These are not different directions. They describe the same axis.
+
+This occurs because if
+
+\[
+C\bm{v}=\lambda\bm{v},
+\]
+
+then
+
+\[
+C(-\bm{v})
+=
+-\lambda\bm{v}
+=
+\lambda(-\bm{v}).
+\]
+
+Therefore, both $\bm{v}$ and $-\bm{v}$ are valid eigenvectors associated with
+the same eigenvalue.
+
+The sign of an eigenvector is therefore arbitrary.
+
+For this reason, the comparison can be made using absolute values:
+
+\begin{lstlisting}
+print(np.abs(eigenvectors))
+print(np.abs(pca.components_))
+\end{lstlisting}
+
+The corresponding values should be approximately equal.
+
+\section{Projection onto the First Principal Component}
+
+Once PC1 has been identified, the original data can be projected onto this
+one-dimensional direction.
+
+Let
+
+\[
+\bm{v}_1
+\]
+
+be the first principal component. For a centred observation $\bm{x}_c$, its
+coordinate in the PCA space is
+
+\[
+z_1=\bm{x}_c^T\bm{v}_1.
+\]
+
+For all observations this can be written as
+
+\[
+Z=X_c\bm{v}_1.
+\]
+
+Thus,
+
+\[
+X_c\in\mathbb{R}^{n\times2}
+\]
+
+is transformed into
+
+\[
+Z\in\mathbb{R}^{n\times1}.
+\]
+
+In Scikit-learn this operation is performed by
+
+\begin{lstlisting}
+pca = PCA(n_components=1)
+
+X_pca = pca.fit_transform(X)
+\end{lstlisting}
+
+Therefore,
+
+\[
+\boxed{
+X_{n\times2}
+\rightarrow
+Z_{n\times1}
+}
+\]
+
+represents dimensionality reduction from two dimensions to one dimension.
+
+\section{Reconstruction in the Original Data Space}
+
+The one-dimensional representation can be transformed back into the original
+feature space using the inverse transformation:
+
+\begin{lstlisting}
+X_reconstructed = pca.inverse_transform(X_pca)
+\end{lstlisting}
+
+Conceptually,
+
+\[
+Z
+\rightarrow
+\hat{X}.
+\]
+
+The reconstructed observations lie on the PC1 axis in the original two-
+dimensional feature space.
+
+This provides a useful visual interpretation of PCA.
+
+The original observations do not generally lie exactly on the PC1 axis.
+Instead, PCA projects each observation onto the axis.
+
+The difference between an original observation and its reconstruction
+represents information that was not retained when reducing the dimensionality.
+
+\section{Reconstruction Error}
+
+The reconstruction error for an observation can be written as
+
+\[
+\bm{e}_i
+=
+\bm{x}_i-\hat{\bm{x}}_i.
+\]
+
+A simple overall measure of reconstruction error is the mean squared error:
+
+\[
+\mathrm{MSE}
+=
+\frac{1}{np}
+\sum_{i=1}^{n}
+\sum_{j=1}^{p}
+(x_{ij}-\hat{x}_{ij})^2.
+\]
+
+In Python:
+
+\begin{lstlisting}
+mse = np.mean(
+    (X - X_reconstructed) ** 2
+)
+
+print(mse)
+\end{lstlisting}
+
+A smaller reconstruction error indicates that the lower-dimensional
+representation preserves more information from the original dataset.
+
+This illustrates an important machine learning principle:
+
+\[
+\boxed{
+\text{Dimensionality reduction involves a trade-off between compression and information loss.}
+}
+\]
+
+\section{Summary of the Complete Mathematical Process}
+
+The complete PCA procedure can be represented as
+
+\[
+X
+\longrightarrow
+X_c
+\longrightarrow
+C
+\longrightarrow
+(\lambda,\bm{v})
+\longrightarrow
+Z.
+\]
+
+More explicitly:
+
+\[
+\boxed{
+X
+\overset{\text{centre}}{\longrightarrow}
+X_c
+}
+\]
+
+\[
+\boxed{
+X_c
+\overset{\text{covariance}}{\longrightarrow}
+C
+}
+\]
+
+\[
+\boxed{
+C
+\overset{\text{eigen-decomposition}}{\longrightarrow}
+\{\lambda_i,\bm{v}_i\}
+}
+\]
+
+\[
+\boxed{
+X_c
+\overset{\bm{v}_1}{\longrightarrow}
+Z
+}
+\]
+
+where
+
+\[
+Z=X_c\bm{v}_1.
+\]
+
+The first principal component is the eigenvector associated with the largest
+eigenvalue:
+
+\[
+\boxed{
+\mathrm{PC1}=\bm{v}_1
+\quad\text{where}\quad
+\lambda_1=\max_i(\lambda_i)
+}
+\]
+
+and the amount of variance represented by PC1 is
+
+\[
+\boxed{
+r_1=
+\frac{\lambda_1}
+{\sum_i\lambda_i}
+}
+\]
+
+\section{Key Machine Learning Concepts Demonstrated}
+
+This PCA exercise introduces several important machine learning concepts:
+
+\begin{enumerate}
+    \item \textbf{Data representation:} observations are represented as numerical
+    feature vectors.
+
+    \item \textbf{Exploratory data analysis:} the structure and relationships
+    within the data are examined before modelling.
+
+    \item \textbf{Feature covariance:} covariance describes how features vary
+    together.
+
+    \item \textbf{Linear algebra:} eigenvalues and eigenvectors provide the
+    mathematical foundation for PCA.
+
+    \item \textbf{Unsupervised learning:} PCA does not require a target variable
+    or class labels.
+
+    \item \textbf{Dimensionality reduction:} multiple features can be represented
+    using fewer dimensions.
+
+    \item \textbf{Information preservation:} explained variance indicates how
+    much variation is retained.
+
+    \item \textbf{Information loss:} reconstruction error quantifies the
+    information discarded during dimensionality reduction.
+
+    \item \textbf{Model interpretation:} the principal components have a
+    geometric and mathematical interpretation rather than being purely
+    black-box outputs.
+\end{enumerate}
+
+\section{Key Relationships to Remember}
+
+The most important relationships from this exercise are:
+
+\[
+\boxed{
+C\bm{v}_i=\lambda_i\bm{v}_i
+}
+\]
+
+\[
+\boxed{
+\text{Principal component directions}
+=
+\text{eigenvectors of the covariance matrix}
+}
+\]
+
+\[
+\boxed{
+\text{Variance along each principal component}
+=
+\text{corresponding eigenvalue}
+}
+\]
+
+\[
+\boxed{
+\text{Explained variance ratio}
+=
+\frac{\lambda_i}{\sum_j\lambda_j}
+}
+\]
+
+and
+
+\[
+\boxed{
+\text{PCA transforms a high-dimensional representation into a lower-dimensional representation while attempting to preserve as much variance as possible.}
+}
+\]
+
+\end{document}
